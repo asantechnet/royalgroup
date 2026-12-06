@@ -1,0 +1,20 @@
+# Backend
+backend/.env
+backend/vendor/
+backend/bootstrap/cache/
+backend/storage/*.key
+backend/storage/logs/
+
+# Frontend
+frontend/node_modules/
+frontend/.codex-full-verify/
+frontend/dist/
+frontend/.env
+
+# Local scaffolding remnants
+.laravel-scaffold/
+vendor/
+
+# Local reference project
+/asantech-web/
+
