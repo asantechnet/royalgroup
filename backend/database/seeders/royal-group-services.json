@@ -1,0 +1,104 @@
+[
+  {
+    "icon": "sun",
+    "translations": {
+      "en": {
+        "title": "Solar systems",
+        "description": "Solar energy systems for residential and commercial needs."
+      },
+      "fa": {
+        "title": "سیستم‌های سولری",
+        "description": "سیستم‌های انرژی سولری برای نیازهای خانه و تجارت."
+      },
+      "ps": {
+        "title": "لمریز سیستمونه",
+        "description": "د کورونو او سوداګریزو اړتیاوو لپاره د لمریزې انرژۍ سیستمونه."
+      }
+    }
+  },
+  {
+    "icon": "lightbulb",
+    "translations": {
+      "en": {
+        "title": "Power management",
+        "description": "Solutions for managing electrical power and energy storage."
+      },
+      "fa": {
+        "title": "مدیریت برق",
+        "description": "راهکارهایی برای مدیریت برق و ذخیره انرژی."
+      },
+      "ps": {
+        "title": "د برېښنا مدیریت",
+        "description": "د برېښنا مدیریت او انرژۍ زېرمه کولو حللارې."
+      }
+    }
+  },
+  {
+    "icon": "leaf",
+    "translations": {
+      "en": {
+        "title": "Greenhouses",
+        "description": "Greenhouse construction and agricultural growing solutions."
+      },
+      "fa": {
+        "title": "گلخانه‌ها",
+        "description": "ساخت گلخانه و راهکارهای کشت زراعتی."
+      },
+      "ps": {
+        "title": "شنې خونې",
+        "description": "د شنو خونو جوړول او د کرنې حللارې."
+      }
+    }
+  },
+  {
+    "icon": "droplets",
+    "translations": {
+      "en": {
+        "title": "Well drilling",
+        "description": "Well drilling and related materials and equipment."
+      },
+      "fa": {
+        "title": "حفر چاه",
+        "description": "حفر چاه و تهیه مواد و تجهیزات مربوطه."
+      },
+      "ps": {
+        "title": "د څاګانو کیندل",
+        "description": "د څاګانو کیندل او اړوند توکي او تجهیزات."
+      }
+    }
+  },
+  {
+    "icon": "warehouse",
+    "translations": {
+      "en": {
+        "title": "Materials and equipment",
+        "description": "Supply of construction and industrial materials and equipment."
+      },
+      "fa": {
+        "title": "مواد و تجهیزات",
+        "description": "تأمین مواد و تجهیزات ساختمانی و صنعتی."
+      },
+      "ps": {
+        "title": "توکي او تجهیزات",
+        "description": "د ساختماني او صنعتي توکو او تجهیزاتو برابرول."
+      }
+    }
+  },
+  {
+    "icon": "tractor",
+    "translations": {
+      "en": {
+        "title": "Agricultural support",
+        "description": "Agricultural products and systems, including solar water pumps."
+      },
+      "fa": {
+        "title": "خدمات زراعتی",
+        "description": "محصولات و سیستم‌های زراعتی، به شمول پمپ‌های آب سولری."
+      },
+      "ps": {
+        "title": "کرنیز ملاتړ",
+        "description": "کرنیز محصولات او سیستمونه، د لمریزو اوبو پمپونو په ګډون."
+      }
+    }
+  }
+]

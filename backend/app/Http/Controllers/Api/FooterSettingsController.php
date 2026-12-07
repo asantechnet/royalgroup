@@ -49,11 +49,11 @@ class FooterSettingsController extends Controller
     {
         return [
             'translations' => [
-                'en' => ['description' => 'Working with communities for dignity, opportunity, and lasting change.', 'address' => 'Kabul, Afghanistan'],
-                'fa' => ['description' => 'همراه با جوامع برای کرامت، فرصت و تغییر پایدار.', 'address' => 'کابل، افغانستان'],
-                'ps' => ['description' => 'له ټولنو سره د کرامت، فرصت او تلپاتې بدلون لپاره کار کوو.', 'address' => 'کابل، افغانستان'],
+                'en' => ['description' => '', 'address' => ''],
+                'fa' => ['description' => '', 'address' => ''],
+                'ps' => ['description' => '', 'address' => ''],
             ],
-            'phone' => '+93 79 433 0304', 'email' => 'info@rrswo.org',
+            'phone' => '', 'email' => '',
             'instagram' => null, 'facebook' => null, 'twitter' => null, 'youtube' => null,
         ];
     }

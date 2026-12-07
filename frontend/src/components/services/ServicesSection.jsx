@@ -1,4 +1,4 @@
-import { CircleHelp, HeartHandshake } from "lucide-react";
+import { CircleHelp } from "lucide-react";
 import { serviceIcons } from "./serviceIcons";
 import { servicesContent } from "../../content/servicesContent";
 import useServices from "../../content/useServices";
@@ -12,30 +12,29 @@ export default function ServicesSection({ locale }) {
   const messages = serviceStateMessages[locale] ?? serviceStateMessages.en;
 
   return (
-    <section aria-labelledby="services-overview-title" className="overflow-hidden bg-surface-muted px-5 py-18 sm:px-8 sm:py-24 lg:py-30">
-      <div className="mx-auto max-w-7xl">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="flex items-center justify-center gap-2 text-sm font-bold uppercase tracking-[0.14em] text-brand-secondary"><HeartHandshake aria-hidden="true" className="size-5" strokeWidth={2} />{content.homeEyebrow}</p>
-          <h2 id="services-overview-title" className="mt-4 font-heading text-h2 font-extrabold leading-[1.2] tracking-tight text-brand-primary">
+    <section aria-labelledby="services-overview-title" className="overflow-hidden bg-white px-5 py-16 sm:px-8 sm:py-24 lg:px-12">
+      <div className="mx-auto max-w-[1440px] rounded-[1.5rem] bg-brand-primary/5 px-6 py-10 sm:px-10 sm:py-12 lg:px-14">
+        <div className="flex flex-wrap items-end justify-between gap-6 border-b border-brand-primary/15 pb-8">
+          <div><p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-brand-primary"><span className="size-2 rounded-full bg-brand-secondary" />{content.homeEyebrow}</p>
+          <h2 id="services-overview-title" className="mt-4 font-heading text-3xl font-bold leading-[1.15] tracking-tight text-[#15251b] sm:text-4xl">
             {content.homeTitle}
-          </h2>
+          </h2></div>
         </div>
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-6">
+        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
           {loading ? <ServiceSkeletons label={messages.loading} /> : error || !data.length ? <ServiceState error={error} retry={retry} messages={messages} /> : displayedServices(data, true).map((service, index) => {
             const Icon = serviceIcons[service.icon] || CircleHelp;
 
             return (
               <article
-                className="group relative overflow-hidden rounded-xl border border-border bg-white p-6 shadow-card transition duration-300 hover:-translate-y-1 hover:border-brand-secondary/40 hover:shadow-[0_1rem_2.5rem_var(--brand-primary-shadow-13)] sm:p-7"
+                className="group flex min-h-60 flex-col rounded-2xl bg-white p-7 transition-colors duration-300 hover:bg-white/80 sm:p-8"
                 key={service.id}
               >
-                <span className="absolute end-5 top-4 font-heading text-5xl font-extrabold leading-none text-brand-primary/[0.055] sm:end-6 sm:top-5">{serviceNumber(index)}</span>
-                <div className="grid size-12 place-items-center rounded-lg bg-brand-primary text-white shadow-lg shadow-brand-primary/15 transition-colors duration-300 group-hover:bg-brand-secondary">
+                <div className="flex items-start justify-between"><div className="grid size-12 place-items-center rounded-xl bg-brand-primary/5 text-brand-primary">
                   <Icon aria-hidden="true" className="size-6" strokeWidth={1.8} />
-                </div>
-                {service.translation ? <><h3 className="mt-7 font-heading text-h4 font-bold text-ink">{service.translation.title}</h3>
-                <p className="mt-3 text-base leading-7 text-muted">{service.translation.description}</p></> : <p className="mt-7 text-base leading-7 text-muted">{messages.missing}</p>}
+                </div><span className="text-sm font-semibold text-brand-primary/45">{serviceNumber(index)}</span></div>
+                {service.translation ? <><h3 className="mt-8 font-heading text-xl font-bold text-ink">{service.translation.title}</h3>
+                <p className="mt-3 text-sm leading-7 text-muted sm:text-base">{service.translation.description}</p></> : <p className="mt-8 text-base leading-7 text-muted">{messages.missing}</p>}
               </article>
             );
           })}

@@ -37,7 +37,7 @@ export default function Dialog({
         <DialogPrimitive.Trigger asChild>{trigger}</DialogPrimitive.Trigger>
       )}
       <DialogPrimitive.Portal>
-        <DialogPrimitive.Overlay className="ui-dialog-overlay fixed inset-0 z-50 bg-brand-primary/45 backdrop-blur-sm" />
+        <DialogPrimitive.Overlay className="ui-dialog-overlay fixed inset-0 z-50 bg-black/45 backdrop-blur-sm" />
         <DialogPrimitive.Content
           {...contentAriaProps}
           className={joinClasses(

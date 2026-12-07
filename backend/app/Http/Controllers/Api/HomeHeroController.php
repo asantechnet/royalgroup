@@ -61,7 +61,7 @@ class HomeHeroController extends Controller
         $content = [
             'translations' => $setting ? $setting->translations : json_decode(file_get_contents(resource_path('home-hero-defaults.json')), true, 512, JSON_THROW_ON_ERROR),
             'image' => $media && Storage::disk('public')->exists($media->path) ? $media->url() : null,
-            'initial_image' => $setting ? $setting->use_initial_image : true,
+            'initial_image' => $setting ? $setting->use_initial_image : false,
         ];
         if ($editing) {
             $content['media_id'] = $setting?->media_id;

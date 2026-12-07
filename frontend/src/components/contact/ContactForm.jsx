@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
-import { MessageCircle, Send } from "lucide-react";
+import { Send } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { assetUrl } from "../../config/site";
+import { listProducts } from "../../content/productApi";
 import Button from "../ui/Button";
 import Field from "../ui/Field";
 import DropdownSelect from "../ui/DropdownSelect";
@@ -16,13 +16,30 @@ export default function ContactForm() {
   const { settings, status, refresh } = useFooterSettings();
   const whatsappNumber = phoneDigits(settings?.phone);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [categories, setCategories] = useState({ status: "loading", items: [] });
+  const [categoryAttempt, setCategoryAttempt] = useState(0);
+  const locale = i18n.resolvedLanguage ?? "en";
+  const categoryMessages = {
+    en: { label: "Product category", choose: "Select a product category", loading: "Loading categories…", error: "Product categories could not be loaded.", retry: "Try again" },
+    fa: { label: "دسته‌بندی محصول", choose: "دسته‌بندی محصول را انتخاب کنید", loading: "در حال بارگذاری دسته‌بندی‌ها…", error: "بارگذاری دسته‌بندی‌ها ممکن نشد.", retry: "تلاش دوباره" },
+    ps: { label: "د محصول کټګوري", choose: "د محصول کټګوري وټاکئ", loading: "کټګورۍ پورته کېږي…", error: "کټګورۍ پورته نه شوې.", retry: "بیا هڅه" },
+  }[locale] ?? null;
   const {
     register,
     control,
     handleSubmit,
     formState: { errors },
     reset,
-  } = useForm({ defaultValues: { subject: "general" } });
+  } = useForm({ defaultValues: { subject: "" } });
+
+  useEffect(() => {
+    let active = true;
+    queueMicrotask(() => { if (active) setCategories({ status: "loading", items: [] }); });
+    listProducts({ locale, per_page: 1 }).then((result) => {
+      if (active) setCategories({ status: "ready", items: result.filters?.categories ?? [] });
+    }).catch(() => { if (active) setCategories({ status: "error", items: [] }); });
+    return () => { active = false; };
+  }, [locale, categoryAttempt]);
 
   useEffect(() => {
     if (!isSubmitted) return undefined;
@@ -31,6 +48,7 @@ export default function ContactForm() {
   }, [isSubmitted]);
 
   function onSubmit(data) {
+    const category = categories.items.find((item) => String(item.id) === data.subject);
     if (status !== "ready" || !settings?.is_configured || !whatsappNumber) return;
     const message = [
       t("contact.whatsappGreeting"),
@@ -38,7 +56,7 @@ export default function ContactForm() {
       `*${t("contact.fullName")}:* ${data.fullName}`,
       `*${t("contact.phone")}:* ${data.phone}`,
       `*${t("contact.email")}:* ${data.email}`,
-      `*${t("contact.subject")}:* ${t(`contact.subjectOptions.${data.subject}`)}`,
+      ...(category ? [`*${categoryMessages.label}:* ${category.name}`] : []),
       `*${t("contact.message")}:* ${data.message || t("contact.notProvided")}`,
     ].join("\n");
 
@@ -49,24 +67,10 @@ export default function ContactForm() {
 
 
   return (
-    <section className="bg-surface-muted px-4 py-12 sm:px-6 lg:px-8 lg:py-20">
-      <div className="mx-auto max-w-7xl rounded-lg bg-[#edf2ff] p-4 sm:p-6 lg:p-12">
-        <div className="grid items-stretch gap-6 lg:grid-cols-12 lg:gap-10">
-          <div className="relative min-h-80 overflow-hidden rounded-lg border border-brand-primary/10 bg-brand-primary shadow-card lg:col-span-5 lg:min-h-full">
-            <img src={assetUrl("media/contact.png")} alt={t("contact.imageAlt")} className="absolute inset-0 size-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-brand-primary/80 via-brand-primary/10 to-transparent" />
-            <div className="absolute bottom-4 start-4 end-4 rounded-lg border border-white/50 bg-white/90 p-4 shadow-sm backdrop-blur-md">
-              <div className="flex items-center gap-3">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-secondary text-white"><MessageCircle className="size-5" aria-hidden="true" /></span>
-                <div>
-                  <h3 className="font-heading text-sm font-bold text-ink">{t("contact.imageCalloutTitle")}</h3>
-                  <p className="mt-0.5 text-xs leading-5 text-muted">{t("contact.imageCalloutText")}</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="rounded-lg border border-brand-primary/10 bg-white p-6 shadow-card sm:p-8 lg:col-span-7 lg:p-10">
+    <section className="bg-white px-5 py-12 sm:px-8 sm:py-16 lg:px-12 lg:py-20">
+      <div className="mx-auto max-w-7xl rounded-[1.5rem] bg-brand-primary/5 p-5 sm:p-10 lg:p-14">
+          <div className="mx-auto max-w-4xl rounded-2xl bg-white p-6 sm:p-10 lg:p-12">
+            <div className="mb-8 border-b border-brand-primary/10 pb-6"><h2 className="font-heading text-2xl font-bold leading-tight text-brand-primary sm:text-3xl lg:text-4xl">{t("contact.imageCalloutTitle")}</h2><p className="mt-3 text-base leading-7 text-muted">{t("contact.imageCalloutText")}</p></div>
             <form className="space-y-5" noValidate onSubmit={handleSubmit(onSubmit)}>
               <div className="grid gap-5 sm:grid-cols-2">
                 <Field label={t("contact.fullName")} required error={errors.fullName?.message}>
@@ -81,18 +85,22 @@ export default function ContactForm() {
                 <Controller
                   name="subject"
                   control={control}
-                  rules={{ required: t("contact.subjectError") }}
+                  rules={{ validate: (value) => !value || categories.items.some((item) => String(item.id) === value) || t("contact.subjectError") }}
                   render={({ field }) => (
-                    <Field label={t("contact.subject")} required error={errors.subject?.message}>
+                    <div><Field label={<>{categoryMessages?.label}<span className="ms-1 font-normal text-muted">({t("contact.optional")})</span></>} error={errors.subject?.message}>
                       <DropdownSelect
                         dir={i18n.dir()}
                         ref={field.ref}
                         onBlur={field.onBlur}
                         onValueChange={field.onChange}
                         value={field.value}
-                        options={Object.keys(t("contact.subjectOptions", { returnObjects: true })).map((subject) => ({ value: subject, label: t(`contact.subjectOptions.${subject}`) }))}
+                        disabled={categories.status !== "ready" || categories.items.length === 0}
+                        placeholder={categories.status === "loading" ? categoryMessages?.loading : categoryMessages?.choose}
+                        options={categories.items.map((category) => ({ value: String(category.id), label: category.name }))}
                       />
                     </Field>
+                    {categories.status === "error" && <p role="alert" className="mt-2 text-sm text-red-700">{categoryMessages?.error} <button type="button" className="underline" onClick={() => setCategoryAttempt((value) => value + 1)}>{categoryMessages?.retry}</button></p>}
+                    </div>
                   )}
                 />
               </div>
@@ -100,7 +108,7 @@ export default function ContactForm() {
                 <Textarea rows="5" error={Boolean(errors.message)} placeholder={t("contact.messagePlaceholder")} {...register("message")} />
               </Field>
               <div className="pt-1">
-                <Button disabled={status !== "ready" || !settings?.is_configured || !whatsappNumber} type="submit" variant="unstyled" size="none" className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-brand-secondary px-6 py-3 text-sm font-bold text-white shadow-lg shadow-brand-primary/25 transition hover:bg-white hover:text-brand-primary focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-55 sm:w-auto sm:px-7">
+                <Button disabled={status !== "ready" || !settings?.is_configured || !whatsappNumber} type="submit" variant="primary" size="lg" className="w-full sm:w-auto">
                   <span>{t("contact.submit")}</span><Send className="size-4 rtl:-scale-x-100" aria-hidden="true" />
                 </Button>
               </div>
@@ -108,7 +116,6 @@ export default function ContactForm() {
               {isSubmitted && <p className="rounded-md bg-green-50 px-4 py-3 text-sm font-medium text-green-800" role="status">{t("contact.successMessage")}</p>}
             </form>
           </div>
-        </div>
       </div>
     </section>
   );

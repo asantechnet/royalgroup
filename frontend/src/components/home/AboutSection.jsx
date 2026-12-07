@@ -1,8 +1,10 @@
-import { CheckCircle2, UsersRound } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { assetUrl } from "../../config/site";
 import Skeleton from "../ui/Skeleton";
 import useAboutContent from "../../content/useAboutContent";
+import { localizedPath } from "../../lib/localizedPath";
+import Button from "../ui/Button";
 
 export default function AboutSection({ locale }) {
   const { t } = useTranslation();
@@ -11,46 +13,45 @@ export default function AboutSection({ locale }) {
   const saved = data?.translations?.[locale]?.home;
   const missingTranslation = Boolean(data?.translations) && !saved;
   const paragraph = saved?.paragraph ?? (missingTranslation ? "" : t("aboutSection.paragraph"));
-  const image = data?.images?.home ?? assetUrl("media/about-section.jpg");
+  const image = data?.images?.home;
   const notice = locale === "fa" ? "محتوای این زبان در دسترس نیست." : locale === "ps" ? "د دې ژبې منځپانګه نشته." : "Content is unavailable in this language.";
   const errorNotice = locale === "fa" ? "نمایش محتوای ذخیره‌شده ممکن نشد؛ محتوای پیش‌فرض نشان داده می‌شود." : locale === "ps" ? "خوندي منځپانګه پورته نه شوه؛ اصلي منځپانګه ښودل کېږي." : "Saved content could not be loaded; showing the original content.";
 
+  if (status !== "loading" && !saved) return null;
+
   return (
-    <section id="about" aria-labelledby="about-title" className="bg-white px-5 py-18 sm:px-8 sm:py-24 lg:py-30">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20">
-        <div className="max-w-xl">
+    <section id="about" aria-labelledby="about-title" className="bg-brand-primary/5 px-5 py-16 sm:px-8 sm:py-24 lg:px-12">
+      <div className="mx-auto max-w-[1440px] overflow-hidden rounded-[1.5rem] bg-white lg:grid lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="relative min-h-[18rem] overflow-hidden bg-brand-primary sm:min-h-[26rem] lg:min-h-full">
+          {status === "loading" ? <Skeleton className="absolute inset-0 size-full rounded-none" /> : image && <img src={image} alt={t("aboutSection.imageAlt")} className="absolute inset-0 size-full object-cover" />}
+          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+          <div aria-hidden="true" className="absolute bottom-7 start-7 h-14 w-14 border-s-2 border-b-2 border-white/80 sm:bottom-10 sm:start-10" />
+        </div>
+        <div className="flex flex-col justify-center px-7 py-12 sm:px-12 sm:py-16 lg:px-14 xl:px-20">
           {status === "error" && <p role="alert" className="mb-3 text-sm text-muted">{errorNotice}</p>}
           {missingTranslation && <p role="status" className="mb-3 text-sm text-muted">{notice}</p>}
-          <p className="flex items-center gap-2 text-sm font-bold uppercase tracking-[0.14em] text-brand-secondary">
-            <UsersRound aria-hidden="true" className="size-5" strokeWidth={2} />
+          <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-brand-primary">
+            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-brand-secondary" />
             {t("aboutSection.eyebrow")}
           </p>
           <h2
             id="about-title"
-            className="mt-4 font-heading text-h2 font-extrabold leading-[1.2] tracking-tight text-brand-primary"
+            className="mt-5 max-w-2xl font-heading text-3xl font-bold leading-[1.15] tracking-tight text-[#15251b] sm:text-4xl xl:text-5xl"
           >
             {status === "loading" ? <Skeleton className="h-10 w-3/4" /> : saved?.title ?? (missingTranslation ? "" : t("aboutSection.title"))}
           </h2>
-          <div className="mt-6 space-y-4 text-base leading-8 text-muted sm:text-lg">
-            {status === "loading" ? <div className="space-y-3" aria-hidden="true"><Skeleton className="h-5 w-full" /><Skeleton className="h-5 w-full" /><Skeleton className="h-5 w-full" /><Skeleton className="h-5 w-full" /></div> : <p className="whitespace-pre-line text-justify">{paragraph}</p>}
+          <div className="mt-6 max-w-2xl text-base leading-8 text-muted sm:text-lg">
+            {status === "loading" ? <div className="space-y-3" aria-hidden="true"><Skeleton className="h-5 w-full" /><Skeleton className="h-5 w-full" /><Skeleton className="h-5 w-4/5" /></div> : <p className="whitespace-pre-line">{paragraph}</p>}
           </div>
-          <ul className="mt-8 grid gap-3 border-t border-border pt-7 sm:grid-cols-2" role="list">
+          <ul className="mt-8 grid gap-x-8 sm:grid-cols-2" role="list">
             {(status === "loading" ? ["", "", "", ""] : saved?.benefits ?? (missingTranslation ? [] : benefits)).map((benefit, index) => (
-              <li key={index} className="flex items-center gap-2.5 text-sm font-semibold text-ink sm:text-base">
-                {status === "loading" ? <Skeleton className="size-5 shrink-0 rounded-full" /> : <CheckCircle2 className="size-5 shrink-0 text-brand-secondary" aria-hidden="true" />}
+              <li key={index} className="flex min-h-12 items-center gap-3 border-t border-brand-primary/10 py-3 text-sm font-semibold text-ink sm:text-base">
+                {status === "loading" ? <Skeleton className="size-2 shrink-0 rounded-full" /> : <span className="size-1.5 shrink-0 rounded-full bg-brand-secondary" aria-hidden="true" />}
                 <span>{status === "loading" ? <Skeleton className="h-5 w-24" /> : benefit}</span>
               </li>
             ))}
           </ul>
-        </div>
-
-        <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
-          <div className="absolute -bottom-4 -end-4 -z-10 h-2/3 w-2/3 rounded-bl-4xl bg-brand-secondary/15 sm:-bottom-6 sm:-end-6" />
-          {status === "loading" ? <Skeleton className="aspect-[1.45] w-full [border-radius:1.5rem_5rem_1.5rem_5rem] sm:aspect-[1.25] lg:aspect-[1.2]" /> : <img
-            src={image}
-            alt={t("aboutSection.imageAlt")}
-            className="aspect-[1.45] w-full object-cover shadow-[0_1.5rem_3.5rem_var(--brand-primary-shadow-14)] [border-radius:1.5rem_5rem_1.5rem_5rem] sm:aspect-[1.25] lg:aspect-[1.2]"
-          />}
+          <div className="mt-8"><Button as={Link} to={localizedPath(locale, "about-us")} size="lg" endIcon={<ArrowUpRight className="size-4 rtl:rotate-270" />}>{t("navigation.about")}</Button></div>
         </div>
       </div>
     </section>

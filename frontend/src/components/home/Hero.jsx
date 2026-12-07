@@ -1,29 +1,32 @@
 ﻿import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import { assetUrl } from "../../config/site";
 import { getHomeHero } from "../../content/homeHeroApi";
 import { heroMessages } from "../../content/homeHeroMessages";
 import { localizedPath } from "../../lib/localizedPath";
 import Skeleton from "../ui/Skeleton";
+import Button from "../ui/Button";
 
 function HeroLoading({ label }) {
-  return <div role="status" className="mx-auto flex w-full max-w-5xl flex-col items-center text-center">
+  return <div role="status" className="mx-auto grid max-w-[1440px] overflow-hidden rounded-[1.5rem] bg-white lg:min-h-[37rem] lg:grid-cols-[3fr_2fr]">
     <span className="sr-only">{label}</span>
-    <Skeleton className="mb-5 h-5 w-64 max-w-full sm:h-6 sm:w-80" />
-    <div className="flex w-full max-w-[750px] flex-col items-center gap-2 sm:gap-3">
-      <Skeleton className="h-9 w-full max-w-[650px] sm:h-12 md:h-14" />
-      <Skeleton className="h-9 w-4/5 max-w-[520px] sm:h-12 md:h-14" />
+    <div className="flex flex-col justify-center px-7 py-14 sm:px-12 sm:py-20 lg:px-14 xl:px-20">
+      <Skeleton className="mb-7 h-4 w-40 max-w-full" />
+      <div className="flex max-w-xl flex-col gap-3">
+        <Skeleton className="h-10 w-full sm:h-14" />
+        <Skeleton className="h-10 w-4/5 sm:h-14" />
+      </div>
+      <div className="mt-6 flex max-w-xl flex-col gap-3">
+        <Skeleton className="h-5 w-full" />
+        <Skeleton className="h-5 w-11/12" />
+        <Skeleton className="h-5 w-2/3" />
+      </div>
+      <div className="mt-9 flex flex-wrap gap-3">
+        <Skeleton className="h-12 w-36 rounded-full" />
+        <Skeleton className="h-12 w-36 rounded-full" />
+      </div>
     </div>
-    <div className="mt-6 flex w-full max-w-2xl flex-col items-center gap-2">
-      <Skeleton className="h-6 w-full" />
-      <Skeleton className="h-6 w-full" />
-      <Skeleton className="h-6 w-3/4" />
-    </div>
-    <div className="mt-10 flex flex-row items-center justify-center gap-2 sm:gap-4">
-      <Skeleton className="h-11 w-36 sm:w-40" />
-      <Skeleton className="h-11 w-36 sm:w-40" />
-    </div>
+    <Skeleton className="min-h-[17rem] w-full rounded-none sm:min-h-[24rem] lg:min-h-full" />
   </div>;
 }
 
@@ -44,25 +47,30 @@ export default function Hero({ locale }) {
   }, []);
   const content = state.data?.translations?.[locale];
   const complete = content && [content.subtitle, content.title, content.description].every((value) => typeof value === "string" && value.trim());
-  const image = state.data?.initial_image ? assetUrl("media/hero-bg.jpg") : state.data?.image;
+  const image = state.data?.image;
   return (
     <section
       aria-labelledby={state.status === "ready" && complete ? "hero-title" : undefined}
       aria-busy={state.status === "loading"}
-      className="relative isolate flex min-h-[42rem] items-center justify-center overflow-hidden bg-brand-primary px-5 pb-28 pt-40 sm:px-8 sm:pt-44 md:min-h-[46rem] md:pt-48"
+      className="relative isolate overflow-hidden bg-brand-primary/5 px-5 pb-6 pt-24 sm:px-8 sm:pb-8 lg:px-12 lg:pt-28"
     >
-      {state.status === "loading" ? <HeroLoading label={m.loading} /> : state.status === "error" ? <div role="alert" className="text-center text-white"><p>{m.publicError}</p><button type="button" onClick={() => void load()} className="mt-4 rounded-md border border-white px-5 py-3 font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">{m.retry}</button></div> : !complete ? <p role="status" className="text-center text-white">{m.missingTranslation}</p> : <>
-        {image && !imageFailed && <img src={image} onError={() => setImageFailed(true)} alt="" aria-hidden="true" className="absolute inset-0 -z-20 size-full object-cover object-center" />}
-        <div className="brand-hero-overlay absolute inset-0 -z-10" />
-        <div className="mx-auto flex max-w-5xl flex-col items-center text-center text-white">
-          <p className="mb-5 text-sm font-bold uppercase tracking-[0.16em] text-white/90 sm:text-base">{content.subtitle}</p>
-          <h1 id="hero-title" className="max-w-[750px] font-heading text-3xl font-extrabold leading-[1.16] tracking-tight text-white sm:text-4xl md:text-5xl">{content.title}</h1>
-          <p className="mt-6 max-w-2xl text-base leading-6 text-white/90 sm:text-lg sm:leading-8">{content.description}</p>
-          <div className="mt-10 flex flex-row items-center justify-center gap-2 sm:gap-4">
-            <Link to={localizedPath(locale, "services")} className="cursor-pointer rounded-md bg-brand-secondary px-3 py-3 sm:px-6 text-sm font-bold text-white shadow-lg shadow-brand-primary/25 transition hover:bg-white hover:text-brand-primary focus-visible:outline-white sm:px-7">{t("hero.primaryAction")}</Link>
-            <Link to={localizedPath(locale, "contact-us")} className="cursor-pointer rounded-md border border-white/80 px-3 py-3 sm:px-6 text-sm font-bold text-white transition hover:border-white hover:bg-white hover:text-brand-primary focus-visible:outline-white sm:px-7">{t("hero.secondaryAction")}</Link>
+      {state.status === "loading" ? <HeroLoading label={m.loading} /> : state.status === "error" ? <div role="alert" className="py-24 text-center text-brand-primary"><p>{m.publicError}</p><Button variant="outline" onClick={() => void load()} className="mt-4">{m.retry}</Button></div> : !complete ? <p role="status" className="py-24 text-center text-brand-primary">{m.missingTranslation}</p> : <>
+        <div className="mx-auto grid max-w-[1440px] overflow-hidden rounded-[1.5rem] bg-white lg:min-h-[37rem] lg:grid-cols-[3fr_2fr]">
+          <div className="flex flex-col justify-center px-7 py-14 sm:px-12 sm:py-20 lg:px-14 xl:px-20">
+            <p className="mb-7 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-brand-primary"><span className="h-2 w-2 shrink-0 rounded-full bg-brand-secondary" />{content.subtitle}</p>
+            <h1 id="hero-title" className={`max-w-2xl font-heading text-4xl font-bold leading-[1.08] tracking-tight text-[#15251b] sm:text-5xl ${locale === "fa" || locale === "ps" ? "lg:text-[3.5rem] xl:text-[4.25rem]" : "xl:text-6xl"}`}>{content.title}</h1>
+            <p className="mt-6 max-w-xl text-base leading-8 text-[#59665d] sm:text-lg">{content.description}</p>
+            <div className="mt-9 flex flex-wrap items-center gap-3">
+              <Button as={Link} to={localizedPath(locale, "products")} size="none" className="min-h-12 rounded-full px-6 text-sm">{t("hero.primaryAction")} <span aria-hidden="true" className="ms-4 rtl:rotate-180">↗</span></Button>
+              <Button as={Link} to={localizedPath(locale, "contact-us")} variant="outline" size="none" className="min-h-12 rounded-full border-brand-primary/20 px-6 text-sm">{t("hero.secondaryAction")}</Button>
+            </div>
           </div>
-          {(!image || imageFailed) && <p role="status" className="mt-5 text-sm text-white">{m.missingImage}</p>}
+          <div className="relative min-h-[17rem] overflow-hidden bg-brand-primary sm:min-h-[24rem] lg:min-h-full">
+            {image && !imageFailed && <img src={image} onError={() => setImageFailed(true)} alt="" aria-hidden="true" className="absolute inset-0 size-full object-cover" />}
+            <div className="absolute inset-0 bg-gradient-to-t from-[#102b1b]/70 via-transparent to-transparent" />
+            <div aria-hidden="true" className="absolute bottom-7 start-7 h-14 w-14 rounded-full border border-white/60 sm:bottom-10 sm:start-10"><span className="absolute inset-2 rounded-full border border-white/40" /></div>
+            {(!image || imageFailed) && <p role="status" className="absolute bottom-8 end-8 text-sm text-white">{m.missingImage}</p>}
+          </div>
         </div>
       </>}
     </section>

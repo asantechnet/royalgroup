@@ -99,10 +99,10 @@
 }
 
 :root {
-  --brand-primary: #0e2366;
-  --brand-secondary: #6688ee;
-  --brand-primary-hover: #0a1a50;
-  --brand-secondary-hover: #5579e8;
+  --brand-primary: #176b35;
+  --brand-secondary: #c92a2a;
+  --brand-primary-hover: #12562a;
+  --brand-secondary-hover: #b12525;
   --brand-primary-shadow-035: color-mix(in srgb, var(--brand-primary) 3.5%, transparent);
   --brand-primary-shadow-08: color-mix(in srgb, var(--brand-primary) 8%, transparent);
   --brand-primary-shadow-09: color-mix(in srgb, var(--brand-primary) 9%, transparent);
@@ -123,6 +123,7 @@
 }
 
 @theme inline {
+  --container-7xl: 90rem;
   --font-heading: var(--font-heading-family);
   --font-body: var(--font-body-family);
 

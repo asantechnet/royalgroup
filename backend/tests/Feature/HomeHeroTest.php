@@ -16,13 +16,13 @@ class HomeHeroTest extends TestCase
     public function test_initial_content_is_public_and_does_not_create_a_record(): void
     {
         $response = $this->getJson('/api/home-hero')->assertOk()
-            ->assertJsonPath('data.translations.en.subtitle', 'Rah-e-Rahnaward Social Welfare Organization')
-            ->assertJsonPath('data.initial_image', true)
+            ->assertJsonPath('data.translations.en.subtitle', '')
+            ->assertJsonPath('data.initial_image', false)
             ->assertJsonMissingPath('data.media_id');
         foreach (['en', 'fa', 'ps'] as $locale) {
             foreach (['subtitle' => 55, 'title' => 80, 'description' => 260] as $field => $limit) {
                 $value = $response->json("data.translations.$locale.$field");
-                $this->assertNotEmpty($value);
+                $this->assertSame('', $value);
                 $this->assertLessThanOrEqual($limit, mb_strlen($value));
             }
         }

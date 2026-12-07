@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { BriefcaseBusiness, SlidersHorizontal } from "lucide-react";
 import JobCard, { JobCardSkeleton } from "../components/jobs/JobCard";
-import CommunityBanner from "../components/home/CommunityBanner";
 import Button from "../components/ui/Button";
 import { jobsPageContent } from "../content/jobsContent";
 import { listPublicVacancies, mapVacancy } from "../content/vacancyApi";
@@ -52,7 +51,7 @@ export default function JobsPage({ locale }) {
   const toggleFilter = (key, value) => { setPendingFilters((current) => { const chosen = current[key] ?? []; const next = chosen.includes(value) ? chosen.filter((item) => item !== value) : [...chosen, value]; return { ...current, [key]: next.length ? next : undefined }; }); };
 
   return (
-    <main className="bg-white px-5 pb-6 pt-16 sm:px-8 sm:pt-20 lg:pt-24">
+    <main className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl">
         <header className="mx-auto max-w-3xl text-center">
           <p className="flex items-center justify-center gap-2 text-sm font-bold uppercase tracking-[0.14em] text-brand-secondary"><BriefcaseBusiness aria-hidden="true" className="size-5" />{content.eyebrow}</p>
@@ -74,7 +73,6 @@ export default function JobsPage({ locale }) {
         </div>
         {!loading && !error && result?.last_page > 1 && <Pagination dir={locale === "en" ? "ltr" : "rtl"} pageIndex={page - 1} pageCount={result.last_page} onPageChange={(n) => setPage(n + 1)} previousLabel={state.previous} nextLabel={state.next} paginationLabel={state.page} summary={`${state.page} ${page} / ${result.last_page}`} />}
       </div>
-      <CommunityBanner locale={locale} />
     </main>
   );
 }

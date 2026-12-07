@@ -34,7 +34,7 @@ export default function LanguageSwitcher({ compact = false, locale, slug, onNavi
     flag: localeMetadata[locale].flag,
   };
   const triggerColor = light
-    ? "border-brand-primary/15 bg-white text-ink hover:border-brand-secondary hover:bg-brand-secondary/5"
+    ? "border-brand-primary/10 bg-[#f5f8f3] text-brand-primary hover:border-brand-primary/25 hover:bg-brand-primary/10"
     : "border-white/30 bg-transparent text-white hover:border-white hover:bg-white/10";
 
   return (
@@ -44,7 +44,7 @@ export default function LanguageSwitcher({ compact = false, locale, slug, onNavi
         aria-haspopup="menu"
         aria-expanded={isOpen}
         onClick={() => setIsOpen((open) => !open)}
-        className={`flex min-h-11 items-center gap-1.5 rounded-md border px-2 text-sm font-bold transition lg:min-h-10 lg:gap-2 lg:px-2.5 ${compact ? "lg:text-sm" : "lg:text-base"} ${triggerColor}`}
+        className={`flex min-h-11 items-center gap-2 rounded-md border px-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary ${compact ? "lg:text-sm" : "lg:text-base"} ${triggerColor}`}
         size="none"
         variant="unstyled"
       >
@@ -61,7 +61,7 @@ export default function LanguageSwitcher({ compact = false, locale, slug, onNavi
       <div
         role="menu"
         aria-label={t("languageMenu")}
-        className={`ui-popover absolute end-0 top-[calc(100%+0.65rem)] z-50 w-48 rounded-lg border border-border bg-white p-1.5 shadow-card ${
+        className={`ui-popover absolute start-0 top-[calc(100%+0.65rem)] z-50 w-48 rounded-2xl border border-brand-primary/10 bg-white p-2 shadow-card xl:start-auto xl:end-0 ${
           isOpen ? "ui-popover--open" : "ui-popover--closed"
         }`}
       >
@@ -75,10 +75,10 @@ export default function LanguageSwitcher({ compact = false, locale, slug, onNavi
                 setIsOpen(false);
                 onNavigate(localizedPath(language, slug));
               }}
-              className={`flex w-full items-center gap-2.5 rounded-md px-3 py-2.5 text-start text-sm font-semibold transition lg:gap-3 lg:py-3 lg:text-base ${
+              className={`flex w-full items-center gap-3 rounded-md px-3 py-3 text-start text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-brand-secondary ${
                 isCurrent
-                  ? "bg-brand-primary text-white"
-                  : "text-ink hover:bg-brand-secondary/10 hover:text-brand-primary"
+                  ? "bg-brand-primary/10 text-brand-primary"
+                  : "text-ink hover:bg-brand-primary/5 hover:text-brand-primary"
               }`}
               size="none"
               variant="unstyled"

@@ -33,7 +33,7 @@ export default function ConfirmationDialog({
   return (
     <DialogPrimitive.Root open={open} onOpenChange={handleOpenChange}>
       <DialogPrimitive.Portal>
-        <DialogPrimitive.Overlay className="ui-dialog-overlay fixed inset-0 z-50 bg-brand-primary/45 backdrop-blur-sm" />
+        <DialogPrimitive.Overlay className="ui-dialog-overlay fixed inset-0 z-50 bg-black/45 backdrop-blur-sm" />
         <DialogPrimitive.Content
           {...contentAriaProps}
           className="ui-dialog-content fixed left-1/2 top-1/2 z-50 grid w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 gap-5 rounded-md border border-border bg-white p-4 text-start shadow-2xl outline-none sm:w-full sm:p-6"

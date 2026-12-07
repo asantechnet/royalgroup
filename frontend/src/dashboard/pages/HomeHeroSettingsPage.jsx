@@ -7,7 +7,6 @@ import Field from "../../components/ui/Field";
 import Input from "../../components/ui/Input";
 import Textarea from "../../components/ui/Textarea";
 import Skeleton from "../../components/ui/Skeleton";
-import { assetUrl } from "../../config/site";
 import { getApiError } from "../../api/httpClient";
 import { getHomeHeroForEdit, saveHomeHero } from "../../content/homeHeroApi";
 import { heroLimits, heroMessages } from "../../content/homeHeroMessages";
@@ -53,7 +52,7 @@ export default function HomeHeroSettingsPage({ locale }) {
   useUnsavedChangesWarning({ isDirty, message: m.discard });
   const applyData = useCallback((data) => {
     reset({ translations: Object.fromEntries(languages.map((language) => [language, Object.fromEntries(fields.map((field) => [field, data.translations?.[language]?.[field] ?? ""]))])), media_id: data.media_id ?? null, use_initial_image: Boolean(data.initial_image) });
-    setImage(data.initial_image ? assetUrl("media/hero-bg.jpg") : data.image);
+    setImage(data.image);
     setRemoved(null);
   }, [reset]);
   const load = useCallback(async () => {

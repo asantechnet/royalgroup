@@ -9,7 +9,6 @@ import Field from "../../components/ui/Field";
 import Input from "../../components/ui/Input";
 import Textarea from "../../components/ui/Textarea";
 import Skeleton from "../../components/ui/Skeleton";
-import { assetUrl } from "../../config/site";
 import { messages as publicMessages } from "../../i18n/messages";
 import { aboutPageContent } from "../../content/aboutPageContent";
 import { getAboutSettingsForEdit, saveAboutSettings } from "../../content/aboutApi";
@@ -34,7 +33,6 @@ const sectionDescriptions = {
   fa: ["متن معرفی و چهار مورد برجسته صفحه خانه را ویرایش کنید.", "محتوای بخش اول صفحه درباره ما را ویرایش کنید.", "محتوای بخش دوم صفحه درباره ما را ویرایش کنید."],
   ps: ["د کور پاڼې پېژندنه او څلور مهم ټکي سم کړئ.", "زموږ په اړه پاڼې د لومړۍ برخې منځپانګه سمه کړئ.", "زموږ په اړه پاڼې د دویمې برخې منځپانګه سمه کړئ."],
 };
-const defaultImages = { home: "media/about-section.jpg", overview: "media/about-us-1.jpg", approach: "media/about-us-2.png" };
 
 function defaults() {
   return {
@@ -87,7 +85,7 @@ export default function AboutSettingsPage({ locale }) {
       const data = await getAboutSettingsForEdit();
       const initial = defaults();
       reset({ ...initial, translations: Object.fromEntries(languages.map((language) => [language, Object.fromEntries(sections.map((section) => [section, Object.fromEntries(Object.entries(initial.translations[language][section]).map(([field, fallback]) => [field, data.translations?.[language]?.[section]?.[field] ?? fallback]))]))])), ...Object.fromEntries(sections.map((section) => [`${section}_media_id`, data.media_ids?.[section] ?? null])) });
-      setImages(data.translations ? data.images ?? {} : Object.fromEntries(sections.map((section) => [section, assetUrl(defaultImages[section])])));
+      setImages(data.images ?? {});
       setRemovedImages({});
       setStatus("ready");
     } catch { setStatus("error"); }
@@ -98,7 +96,7 @@ export default function AboutSettingsPage({ locale }) {
       if (!active) return;
       const initial = defaults();
       reset({ ...initial, translations: Object.fromEntries(languages.map((language) => [language, Object.fromEntries(sections.map((section) => [section, Object.fromEntries(Object.entries(initial.translations[language][section]).map(([field, fallback]) => [field, data.translations?.[language]?.[section]?.[field] ?? fallback]))]))])), ...Object.fromEntries(sections.map((section) => [`${section}_media_id`, data.media_ids?.[section] ?? null])) });
-      setImages(data.translations ? data.images ?? {} : Object.fromEntries(sections.map((section) => [section, assetUrl(defaultImages[section])])));
+      setImages(data.images ?? {});
       setRemovedImages({});
       setStatus("ready");
     }).catch(() => { if (active) setStatus("error"); });

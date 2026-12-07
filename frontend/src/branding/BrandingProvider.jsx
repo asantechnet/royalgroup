@@ -2,8 +2,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { getPublicBranding } from "./brandingApi";
 import { BrandingContext } from "./brandingContext";
 import {
-  DEFAULT_PRIMARY_COLOR,
-  DEFAULT_SECONDARY_COLOR,
   defaultBranding,
   toBrandingSettings,
 } from "./brandingDefaults";
@@ -28,19 +26,13 @@ function applyBranding(branding) {
   root.style.setProperty("--brand-primary", branding.primaryColor);
   root.style.setProperty("--brand-secondary", branding.secondaryColor);
 
-  // The exact existing hover values are retained for the shipped defaults.
-  // Custom colors use the same restrained darkening rule throughout the UI.
   root.style.setProperty(
     "--brand-primary-hover",
-    branding.primaryColor === DEFAULT_PRIMARY_COLOR
-      ? "#0a1a50"
-      : mixWithBlack(branding.primaryColor, 0.2),
+    mixWithBlack(branding.primaryColor, 0.2),
   );
   root.style.setProperty(
     "--brand-secondary-hover",
-    branding.secondaryColor === DEFAULT_SECONDARY_COLOR
-      ? "#5579e8"
-      : mixWithBlack(branding.secondaryColor, 0.12),
+    mixWithBlack(branding.secondaryColor, 0.12),
   );
 }
 

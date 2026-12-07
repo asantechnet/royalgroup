@@ -9,7 +9,6 @@ import Field from "../../components/ui/Field";
 import Input from "../../components/ui/Input";
 import Textarea from "../../components/ui/Textarea";
 import Skeleton from "../../components/ui/Skeleton";
-import { assetUrl } from "../../config/site";
 import { testimonialContent } from "../../content/testimonialContent";
 import { homeBannerContent } from "../../content/homeBannerContent";
 import { getSectionSettings, saveSectionSettings } from "../../content/sectionSettingsApi";
@@ -73,7 +72,7 @@ export default function SectionSettingsPage({ locale, section }) {
       const data = await getSectionSettings(section, true);
       const initial = defaults(section);
       reset({ ...initial, translations: Object.fromEntries(languages.map((language) => [language, Object.fromEntries(Object.keys(initial.translations[language]).map((field) => [field, data.translations?.[language]?.[field] ?? initial.translations[language][field]]))])), ...(banner ? { media_id: data.media_id ?? null } : {}) });
-      setImage(data.image ?? assetUrl(homeBannerContent.image));
+      setImage(data.image ?? null);
       setRemoved(null);
       setStatus("ready");
     } catch { setStatus("error"); }
@@ -84,7 +83,7 @@ export default function SectionSettingsPage({ locale, section }) {
       if (!active) return;
       const initial = defaults(section);
       reset({ ...initial, translations: Object.fromEntries(languages.map((language) => [language, Object.fromEntries(Object.keys(initial.translations[language]).map((field) => [field, data.translations?.[language]?.[field] ?? initial.translations[language][field]]))])), ...(banner ? { media_id: data.media_id ?? null } : {}) });
-      setImage(data.image ?? assetUrl(homeBannerContent.image));
+      setImage(data.image ?? null);
       setRemoved(null);
       setStatus("ready");
     }).catch(() => { if (active) setStatus("error"); });
@@ -95,7 +94,7 @@ export default function SectionSettingsPage({ locale, section }) {
     setServerErrors({}); setMessage("");
     try {
       const data = await saveSectionSettings(section, values);
-      reset(values); setImage(data.image ?? assetUrl(homeBannerContent.image)); setRemoved(null);
+      reset(values); setImage(data.image ?? null); setRemoved(null);
       toast.success(m.saved);
     } catch (error) {
       const apiError = getApiError(error);

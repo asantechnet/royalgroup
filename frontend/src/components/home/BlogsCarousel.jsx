@@ -42,8 +42,8 @@ export default function BlogsCarousel({ locale, items, title, compact = false })
   }, []);
 
   return (
-    <section aria-labelledby="home-blogs-title" className={`home-blogs overflow-hidden bg-surface-muted px-5 sm:px-8 ${compact ? "py-8 sm:py-10 lg:py-12" : "mb-[72px] py-12 sm:mb-[88px] sm:py-16 lg:mb-20 lg:py-20"}`} dir={direction}>
-      <div className="mx-auto max-w-7xl">
+    <section aria-labelledby="home-blogs-title" className={`home-blogs overflow-hidden bg-white px-5 sm:px-8 lg:px-12 ${compact ? "py-8 sm:py-10 lg:py-12" : "py-12 sm:py-16 lg:py-20"}`} dir={direction}>
+      <div className="mx-auto max-w-7xl rounded-[1.5rem] bg-brand-primary/5 px-6 py-10 sm:px-10 sm:py-12 lg:px-14">
         <div className="flex items-center justify-between gap-4">
           <h2 id="home-blogs-title" className={`font-heading font-extrabold leading-[1.2] tracking-tight text-brand-primary ${compact ? "text-h4" : "text-h3"}`}>{sectionTitle}</h2>
           <div className="flex shrink-0 gap-2">

@@ -17,8 +17,8 @@ class BrandingSettingsTest extends TestCase
     {
         $this->getJson('/api/branding')
             ->assertOk()
-            ->assertJsonPath('data.primary_color', '#0e2366')
-            ->assertJsonPath('data.secondary_color', '#6688ee')
+            ->assertJsonPath('data.primary_color', '#176b35')
+            ->assertJsonPath('data.secondary_color', '#c92a2a')
             ->assertJsonPath('data.dark_logo_url', null)
             ->assertJsonPath('data.white_logo_url', null)
             ->assertJsonPath('data.favicon_url', null);
