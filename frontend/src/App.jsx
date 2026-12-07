@@ -159,9 +159,9 @@ function LocalizedSite() {
           <AboutSection locale={locale} />
           <ProductsCarousel locale={locale} popular />
           <CommunityBanner locale={locale} />
-          <ServicesSection key={locale} locale={locale} />
+          <ServicesSection key={`services:${locale}`} locale={locale} />
           <Testimonial locale={locale} />
-          <BlogsCarousel key={locale} locale={locale} />
+          <BlogsCarousel key={`blogs:${locale}`} locale={locale} />
         </main>
       ) : (
         <>
