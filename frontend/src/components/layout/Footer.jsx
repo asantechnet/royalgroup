@@ -11,7 +11,7 @@ import Input from "../ui/Input";
 import RrswoLogo from "../brand/RrswoLogo";
 
 const exploreLinks = [pageBySlug[""], pageBySlug["about-us"], pageBySlug.services, pageBySlug["projects/completed"]];
-const quickLinks = [pageBySlug.activities, pageBySlug.blog, pageBySlug.jobs, pageBySlug["contact-us"]];
+const quickLinks = [pageBySlug.products, pageBySlug.blog, pageBySlug.jobs, pageBySlug["contact-us"]];
 
 function FooterLinks({ items, locale }) {
   const { t } = useTranslation();
@@ -40,7 +40,7 @@ export default function Footer({ locale }) {
   const whatsappNumber = phoneDigits(settings?.phone);
 
   function requestUpdates({ phone }) {
-    if (status !== "ready" || !whatsappNumber) return;
+    if (status !== "ready" || !settings?.is_configured || !whatsappNumber) return;
     const message = `${content.newsletterMessage} ${phone.trim()}`;
     window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
   }
@@ -79,7 +79,7 @@ export default function Footer({ locale }) {
             <Button
               className="absolute end-1 top-1/2 -translate-y-1/2 rounded-md bg-brand-secondary px-3 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--brand-secondary-hover)] focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-brand-primary disabled:cursor-not-allowed disabled:opacity-60"
               type="submit"
-              disabled={status !== "ready" || !whatsappNumber}
+              disabled={status !== "ready" || !settings?.is_configured || !whatsappNumber}
               aria-label={content.newsletterAction}
               size="none"
               variant="unstyled"
@@ -102,7 +102,7 @@ export default function Footer({ locale }) {
         </div>
 
         <div className="flex flex-col space-y-2 lg:items-center lg:justify-center lg:space-y-5">
-          <Link aria-label="RRSWO home" to={localizedPath(locale)}>
+          <Link aria-label="Royal Group home" to={localizedPath(locale)}>
             <RrswoLogo className="w-32 xl:w-36" />
           </Link>
           <p className="max-w-md text-base text-ink lg:text-center lg:text-xl">

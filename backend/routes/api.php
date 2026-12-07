@@ -13,6 +13,8 @@ use App\Http\Controllers\Api\EmailConfigurationController;
 use App\Http\Controllers\Api\FooterSettingsController;
 use App\Http\Controllers\Api\HomeHeroController;
 use App\Http\Controllers\Api\MediaController;
+use App\Http\Controllers\Api\ProductCategoryController;
+use App\Http\Controllers\Api\ProductController;
 use App\Http\Controllers\Api\ProfileController;
 use App\Http\Controllers\Api\ProjectController;
 use App\Http\Controllers\Api\PublicBlogController;
@@ -45,6 +47,8 @@ Route::middleware('auth:sanctum')->get('/about-settings/edit', [AboutSettingsCon
 Route::middleware('auth:sanctum')->put('/about-settings', [AboutSettingsController::class, 'update']);
 Route::get('/public/blog-posts', [PublicBlogController::class, 'index']);
 Route::get('/public/projects', [ProjectController::class, 'publicIndex']);
+Route::get('/public/products', [ProductController::class, 'publicIndex']);
+Route::get('/public/products/{slug}', [ProductController::class, 'publicShow']);
 Route::get('/public/services', [ServiceController::class, 'publicIndex']);
 Route::get('/public/vacancies', [PublicVacancyController::class, 'index']);
 Route::get('/public/vacancies/{slug}', [PublicVacancyController::class, 'show']);
@@ -59,10 +63,12 @@ Route::middleware('auth:sanctum')->apiResource('media', MediaController::class)
 
 Route::middleware('auth:sanctum')->group(function (): void {
     Route::apiResource('projects', ProjectController::class);
+    Route::apiResource('products', ProductController::class);
+    Route::apiResource('product-categories', ProductCategoryController::class)->parameters(['product-categories' => 'productCategory'])->only(['index', 'store', 'update', 'destroy']);
     Route::apiResource('services', ServiceController::class);
     Route::apiResource('vacancies', VacancyController::class);
     Route::apiResource('blog-posts', BlogPostController::class)->parameters(['blog-posts' => 'blogPost']);
-    Route::apiResource('blog-categories', BlogCategoryController::class)->parameters(['blog-categories' => 'blogCategory'])->only(['index', 'store', 'update']);
+    Route::apiResource('blog-categories', BlogCategoryController::class)->parameters(['blog-categories' => 'blogCategory'])->only(['index', 'store', 'update', 'destroy']);
 });
 
 Route::prefix('auth')->group(function (): void {

@@ -1,4 +1,4 @@
-import defaultFaviconUrl from "../favicon.png";
+const defaultFaviconUrl = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230e2366'/%3E%3Ctext x='32' y='43' fill='white' text-anchor='middle' font-family='sans-serif' font-weight='bold' font-size='26'%3ERG%3C/text%3E%3C/svg%3E";
 import { assetUrl } from "../config/site";
 
 export const DEFAULT_PRIMARY_COLOR = "#0e2366";

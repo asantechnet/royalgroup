@@ -13,7 +13,7 @@ class FooterSettingsController extends Controller
     {
         $setting = FooterSetting::query()->where('site_key', 'site')->first();
 
-        return response()->json(['data' => $setting ? $setting->only(['translations', 'phone', 'email', 'instagram', 'facebook', 'twitter', 'youtube']) : $this->defaults()]);
+        return response()->json(['data' => ($setting ? $setting->only(['translations', 'phone', 'email', 'instagram', 'facebook', 'twitter', 'youtube']) : $this->defaults()) + ['is_configured' => $setting !== null]]);
     }
 
     public function update(Request $request): JsonResponse

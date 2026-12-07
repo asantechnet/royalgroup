@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\BlogPost;
+use App\Models\Product;
 use App\Models\Project;
 use App\Models\Service;
 use App\Models\Vacancy;
@@ -64,7 +65,7 @@ class DashboardOverviewController extends Controller
         return ['data' => [
             'summaries' => [
                 ['id' => 'publishedBlogs', 'value' => $published()->count()],
-                ['id' => 'publishedActivities', 'value' => null],
+                ['id' => 'publishedActivities', 'value' => Product::query()->where('status', 'published')->count()],
                 ['id' => 'openJobs', 'value' => $jobs->count()],
                 ['id' => 'drafts', 'value' => $drafts],
             ],

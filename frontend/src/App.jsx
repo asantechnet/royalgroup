@@ -6,7 +6,7 @@ import { Toaster } from "sonner";
 import "./i18n";
 import NavigationProgress from "./components/layout/NavigationProgress";
 import AboutSection from "./components/home/AboutSection";
-import ActivitiesCarousel from "./components/home/ActivitiesCarousel";
+import ProductsCarousel from "./components/home/ProductsCarousel";
 import BlogsCarousel from "./components/home/BlogsCarousel";
 import CommunityBanner from "./components/home/CommunityBanner";
 import ServicesSection from "./components/services/ServicesSection";
@@ -16,8 +16,8 @@ import Hero from "./components/home/Hero";
 import PublicLayout from "./layouts/PublicLayout";
 import { localizedPath, parseLocalizedPath } from "./lib/localizedPath";
 import AboutPage from "./pages/AboutPage";
-import ActivitiesPage from "./pages/ActivitiesPage";
-import ActivityDetailPage from "./pages/ActivityDetailPage";
+import ProductsPage from "./pages/ProductsPage";
+import ProductDetailPage from "./pages/ProductDetailPage";
 import BlogPage from "./pages/BlogPage";
 import BlogPostPage from "./pages/BlogPostPage";
 import ContentPage from "./pages/ContentPage";
@@ -26,7 +26,7 @@ import ServicesPage from "./pages/ServicesPage";
 import ContactPage from "./pages/ContactPage";
 import JobDetailPage from "./pages/JobDetailPage";
 import JobsPage from "./pages/JobsPage";
-import { getActivityBySlug } from "./content/activitiesContent";
+
 import DashboardLayout from "./dashboard/layouts/DashboardLayout";
 import DashboardOverviewPage from "./dashboard/pages/DashboardOverviewPage";
 import DashboardPlaceholderPage from "./dashboard/pages/DashboardPlaceholderPage";
@@ -34,6 +34,8 @@ import AdministratorProfilePage from "./dashboard/pages/AdministratorProfilePage
 import BrandingSettingsPage from "./dashboard/pages/BrandingSettingsPage";
 import MediaLibraryPage from "./dashboard/pages/MediaLibraryPage";
 import BlogListPage from "./dashboard/pages/BlogListPage";
+import ProductListPage from "./dashboard/pages/ProductListPage";
+import ProductEditorPage from "./dashboard/pages/ProductEditorPage";
 import BlogEditorPage from "./dashboard/pages/BlogEditorPage";
 import ProjectListPage from "./dashboard/pages/ProjectListPage";
 import ProjectEditorPage from "./dashboard/pages/ProjectEditorPage";
@@ -54,10 +56,12 @@ import BrandingProvider from "./branding/BrandingProvider";
 
 function LocalizedSite() {
   const { pathname, search } = useLocation();
-  const { locale, slug, page, activitySlug, blogSlug, jobSlug, dashboardPath } =
+  const { locale, slug, page, productSlug, blogSlug, jobSlug, dashboardPath } =
     parseLocalizedPath(pathname);
-  const activity = activitySlug ? getActivityBySlug(activitySlug) : null;
+
   const authRoute = getAuthRoute(dashboardPath);
+
+  if (slug === "activities" || slug.startsWith("activities/")) return <Navigate replace to={`${localizedPath(locale, "products")}${search}`} />;
 
   if (authRoute) {
     const authPage = <AuthPages locale={locale} route={authRoute} />;
@@ -71,6 +75,7 @@ function LocalizedSite() {
     const legacyDashboardPath = {
       "settings/branding": "branding",
       "settings/footer": "footer",
+      "activities": "products",
     }[dashboardPath];
 
     if (legacyDashboardPath) {
@@ -98,6 +103,12 @@ function LocalizedSite() {
             <AboutSettingsPage locale={locale} />
           ) : dashboardPath === "home" ? (
             <HomeHeroSettingsPage locale={locale} />
+          ) : dashboardPath === "products" ? (
+            <ProductListPage locale={locale} />
+          ) : dashboardPath === "products/new" ? (
+            <ProductEditorPage locale={locale} />
+          ) : /^products\/\d+\/edit$/.test(dashboardPath) ? (
+            <ProductEditorPage locale={locale} id={dashboardPath.split("/")[1]} />
           ) : dashboardPath === "blog" ? (
             <BlogListPage locale={locale} />
           ) : dashboardPath === "projects" ? (
@@ -131,8 +142,7 @@ function LocalizedSite() {
   }
 
   if (
-    !page ||
-    (activitySlug && !activity)
+    !page
   ) {
     return (
       <PublicLayout locale={locale} slug={slug} hideChrome>
@@ -149,28 +159,18 @@ function LocalizedSite() {
           <AboutSection locale={locale} />
           <ServicesSection key={locale} locale={locale} />
           <Testimonial locale={locale} />
-          <ActivitiesCarousel locale={locale} />
+          <ProductsCarousel locale={locale} />
           <CommunityBanner locale={locale} />
           <BlogsCarousel key={locale} locale={locale} />
         </main>
       ) : (
         <>
           {!blogSlug && !jobSlug && <Breadcrumb
-            detailCategory={
-              activity
-                ? (activity.content[locale] ?? activity.content.en).category
-                : undefined
-            }
-            detailTitle={
-              activity
-                ? (activity.content[locale] ?? activity.content.en).title
-                : undefined
-            }
             locale={locale}
             page={page}
           />}
-          {activity ? (
-            <ActivityDetailPage activity={activity} locale={locale} />
+          {productSlug ? (
+            <ProductDetailPage key={`${locale}:${productSlug}`} slug={productSlug} locale={locale} />
           ) : blogSlug ? (
             <BlogPostPage key={`${locale}:${blogSlug}`} slug={blogSlug} locale={locale} page={page} />
           ) : jobSlug ? (
@@ -181,8 +181,8 @@ function LocalizedSite() {
             <ServicesPage key={locale} locale={locale} />
           ) : page.key === "ongoingProjects" || page.key === "completedProjects" ? (
             <ProjectsPage key={`${locale}:${page.key}`} locale={locale} status={page.key === "ongoingProjects" ? "ongoing" : "completed"} />
-          ) : page.key === "activities" ? (
-            <ActivitiesPage locale={locale} />
+          ) : page.key === "products" ? (
+            <ProductsPage key={locale} locale={locale} />
           ) : page.key === "blog" ? (
             <BlogPage key={locale} locale={locale} />
           ) : page.key === "jobs" ? (

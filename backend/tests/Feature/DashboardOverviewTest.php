@@ -20,7 +20,7 @@ class DashboardOverviewTest extends TestCase
         $this->actingAs(User::factory()->create());
         $this->getJson('/api/dashboard/overview?locale=xx')->assertUnprocessable();
         $response = $this->getJson('/api/dashboard/overview?locale=fa')->assertOk();
-        $response->assertJsonPath('data.summaries.0.value', 0)->assertJsonPath('data.summaries.1.value', null)
+        $response->assertJsonPath('data.summaries.0.value', 0)->assertJsonPath('data.summaries.1.value', 0)
             ->assertJsonPath('data.summaries.2.value', 0)->assertJsonPath('data.summaries.3.value', 0)
             ->assertJsonCount(6, 'data.publishing')->assertJsonCount(0, 'data.attention')->assertJsonCount(0, 'data.recentContent');
         $response->assertJsonPath('data.publishing.0.activities', null);

@@ -13,10 +13,10 @@ class FooterSettingsTest extends TestCase
 
     public function test_public_defaults_do_not_create_or_overwrite_settings(): void
     {
-        $this->getJson('/api/footer-settings')->assertOk()->assertJsonPath('data.phone', '+93 79 433 0304')->assertJsonPath('data.translations.fa.address', 'کابل، افغانستان')->assertJsonPath('data.facebook', null);
+        $this->getJson('/api/footer-settings')->assertOk()->assertJsonPath('data.is_configured', false)->assertJsonPath('data.phone', '+93 79 433 0304')->assertJsonPath('data.translations.fa.address', 'کابل، افغانستان')->assertJsonPath('data.facebook', null);
         $this->assertDatabaseCount('footer_settings', 0);
         $this->actingAs(User::factory()->create(), 'web')->putJson('/api/footer-settings', $this->payload())->assertOk();
-        $this->getJson('/api/footer-settings')->assertJsonPath('data.translations.ps.description', 'متن آزمایشی')->assertJsonPath('data.facebook', 'https://facebook.com/example')->assertJsonPath('data.instagram', null);
+        $this->getJson('/api/footer-settings')->assertJsonPath('data.translations.ps.description', 'متن آزمایشی')->assertJsonPath('data.is_configured', true)->assertJsonPath('data.facebook', 'https://facebook.com/example')->assertJsonPath('data.instagram', null);
         $this->assertDatabaseCount('footer_settings', 1);
     }
 

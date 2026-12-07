@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useBranding } from "../../branding/brandingContext";
 import { defaultBranding } from "../../branding/brandingDefaults";
 
-export default function BrandFavicon({ alt = "RRSWO", className = "" }) {
+export default function BrandFavicon({ alt = "Royal Group", className = "" }) {
   const { branding } = useBranding();
   const [failedSources, setFailedSources] = useState([]);
   const preferredSource = branding.faviconUrl;

@@ -9,6 +9,8 @@ import { DashboardOverviewLoading } from "../pages/DashboardOverviewPage";
 import { AdministratorProfileLoading } from "../pages/AdministratorProfilePage";
 import { EmailConfigurationLoading } from "../pages/EmailConfigurationPage";
 import { BrandingSettingsLoading } from "../pages/BrandingSettingsPage";
+import { ProductEditorSkeleton } from "../pages/ProductEditorPage";
+import { productMessages } from "../products/productMessages";
 import { BlogEditorSkeleton } from "../pages/BlogEditorPage";
 import { JobEditorSkeleton } from "../pages/JobEditorPage";
 import { ServiceEditorSkeleton } from "../pages/ServiceEditorPage";
@@ -40,6 +42,9 @@ function DashboardPageLoading({ locale, path }) {
   if (path === "projects") return <ProjectListPage locale={locale} isSkeleton />;
   if (path === "services/new" || /^services\/\d+\/edit$/.test(path)) return <ServiceEditorSkeleton m={serviceMessages[locale] ?? serviceMessages.en} dir={direction} isNew={path === "services/new"} />;
   if (path === "services") return <ServiceListSkeleton m={serviceMessages[locale] ?? serviceMessages.en} dir={direction} />;
+  if (path === "products/new") return null;
+  if (/^products\/\d+\/edit$/.test(path)) return <ProductEditorSkeleton m={productMessages[locale] ?? productMessages.en} dir={direction} />;
+  if (path === "products") { const product = productMessages[locale] ?? productMessages.en; return <EditorPage title={product.title} description={product.description} actions={<Skeleton className="h-10 w-24" />}><FilterBar dir={direction} label={product.filters}><Skeleton className="h-10 min-w-0 flex-1" /><Skeleton className="h-10 w-10 md:w-24" /></FilterBar><DataTable columns={[{ header:product.title, accessorKey:"title", meta:{ loadingVariant:"imageTitle" } }, { header:product.category, accessorKey:"category" }, { header:product.status, accessorKey:"status" }, { header:product.actions, accessorKey:"actions", meta:{ align:"end", loadingVariant:"actions" } }]} data={[]} dir={direction} isLoading loadingLabel={product.loadingPosts} tableLabel={product.title} /></EditorPage>; }
   if (path === "blog/new" || /^blog\/\d+\/edit$/.test(path)) return <BlogEditorSkeleton m={blog} dir={direction} isNew={path === "blog/new"} />;
   if (path === "jobs/new" || /^jobs\/\d+\/edit$/.test(path)) return <JobEditorSkeleton m={jobMessages[locale] ?? jobMessages.en} dir={direction} isNew={path === "jobs/new"} />;
   if (path === "blog") return <EditorPage title={blog.title} description={blog.description} actions={<Skeleton className="h-10 w-24" />}><FilterBar dir={direction} label={blog.filters}><Skeleton className="h-10 min-w-0 flex-1" /><Skeleton className="h-10 w-10 md:w-24" /></FilterBar><DataTable columns={[{ header:blog.title, accessorKey:"title", meta:{ loadingVariant:"imageTitle" } }, { header:blog.category, accessorKey:"category" }, { header:blog.status, accessorKey:"status" }, { header:blog.date, accessorKey:"date" }, { header:blog.actions, accessorKey:"actions", meta:{ align:"end", loadingVariant:"actions" } }]} data={[]} dir={direction} isLoading loadingLabel={blog.loadingPosts} tableLabel={blog.title} /></EditorPage>;

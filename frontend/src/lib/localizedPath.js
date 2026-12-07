@@ -5,11 +5,11 @@ export function parseLocalizedPath(pathname) {
   const locale = supportedLocales.includes(segments[0]) ? segments.shift() : "en";
   const slug = segments.join("/");
   const dashboardPath = segments[0] === "dashboard" ? segments.slice(1).join("/") : null;
-  const activitySegments = slug.split("/");
+  const productSegments = slug.split("/");
   const blogSegments = slug.split("/");
   const jobSegments = slug.split("/");
-  const activitySlug = activitySegments[0] === "activities" && activitySegments.length === 2
-    ? activitySegments[1]
+  const productSlug = productSegments[0] === "products" && productSegments.length === 2
+    ? productSegments[1]
     : null;
   const blogSlug = blogSegments[0] === "blog" && blogSegments.length === 2
     ? blogSegments[1]
@@ -22,8 +22,8 @@ export function parseLocalizedPath(pathname) {
     locale,
     slug,
     dashboardPath,
-    page: activitySlug ? pageBySlug.activities : blogSlug ? pageBySlug.blog : jobSlug ? pageBySlug.jobs : pageBySlug[slug] ?? null,
-    activitySlug,
+    page: productSlug ? pageBySlug.products : blogSlug ? pageBySlug.blog : jobSlug ? pageBySlug.jobs : pageBySlug[slug] ?? null,
+    productSlug,
     blogSlug,
     jobSlug,
   };

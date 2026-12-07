@@ -23,6 +23,7 @@ function joinClasses(...classes) {
 const Button = forwardRef(function Button(
   {
     children,
+    as: Component = "button",
     className,
     endIcon,
     isLoading = false,
@@ -40,7 +41,7 @@ const Button = forwardRef(function Button(
   const isUnstyled = variant === "unstyled";
 
   return (
-    <button
+    <Component
       {...props}
       ref={ref}
       aria-busy={isLoading || undefined}
@@ -51,8 +52,8 @@ const Button = forwardRef(function Button(
         sizes[size] ?? sizes.md,
         className,
       )}
-      disabled={isDisabled}
-      type={type}
+      disabled={Component === "button" ? isDisabled : undefined}
+      type={Component === "button" ? type : undefined}
     >
       {isLoading && (
         <span
@@ -72,7 +73,7 @@ const Button = forwardRef(function Button(
           {endIcon}
         </span>
       )}
-    </button>
+    </Component>
   );
 });
 

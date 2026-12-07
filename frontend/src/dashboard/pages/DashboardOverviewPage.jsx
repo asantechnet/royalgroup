@@ -231,7 +231,7 @@ function SummaryCards({ summaries, locale }) {
               </span>
             </div>
             <p className="mt-4 font-heading text-[2.5rem] font-extrabold leading-none tracking-tight text-brand-primary">
-              {summary.id === "publishedActivities" ? 0 : summary.value ?? overviewMessages[locale].unavailable}
+              {summary.value ?? overviewMessages[locale].unavailable}
             </p>
           </article>
         );

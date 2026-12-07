@@ -2,7 +2,7 @@ export const overviewMessages = {
   en: {
     unavailable: "Not available", draftModules: "Media posts, jobs and projects", jobsLocale: "Available in the selected language",
     publishingDescription: "Media posts published over the last six months.",
-    chartSummary: "{count} media posts published in these six months. Activity data is not available.",
+    chartSummary: "{count} media posts published in these six months. Product publishing history is not available.",
     attentionDescription: "Items needing your review.",
     draftContent: "Draft to review", jobDeadline: "Closing within seven days", missingTranslation: "Optional translation missing",
     languages: { fa: "Dari", ps: "Pashto" }, types: { blog: "Media post", job: "Job", project: "Project", service: "Service" },
@@ -30,3 +30,6 @@ export const overviewMessages = {
     errorDescription: "عمومي کتنه پورته نه شوه. بیا هڅه وکړئ.", retry: "بیا هڅه وکړئ",
   },
 };
+
+overviewMessages.fa.chartSummary = "در این شش ماه {count} نوشتهٔ رسانه منتشر شده است. تاریخچهٔ نشر محصولات در دسترس نیست.";
+overviewMessages.ps.chartSummary = "په دغو شپږو میاشتو کې {count} د رسنۍ لیکنې خپرې شوې. د محصولاتو د خپرېدو تاریخ نشته.";

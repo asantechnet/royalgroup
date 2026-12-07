@@ -31,7 +31,7 @@ export default function ContactForm() {
   }, [isSubmitted]);
 
   function onSubmit(data) {
-    if (status !== "ready" || !whatsappNumber) return;
+    if (status !== "ready" || !settings?.is_configured || !whatsappNumber) return;
     const message = [
       t("contact.whatsappGreeting"),
       "",
@@ -100,7 +100,7 @@ export default function ContactForm() {
                 <Textarea rows="5" error={Boolean(errors.message)} placeholder={t("contact.messagePlaceholder")} {...register("message")} />
               </Field>
               <div className="pt-1">
-                <Button disabled={status !== "ready" || !whatsappNumber} type="submit" variant="unstyled" size="none" className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-brand-secondary px-6 py-3 text-sm font-bold text-white shadow-lg shadow-brand-primary/25 transition hover:bg-white hover:text-brand-primary focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-55 sm:w-auto sm:px-7">
+                <Button disabled={status !== "ready" || !settings?.is_configured || !whatsappNumber} type="submit" variant="unstyled" size="none" className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-brand-secondary px-6 py-3 text-sm font-bold text-white shadow-lg shadow-brand-primary/25 transition hover:bg-white hover:text-brand-primary focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-55 sm:w-auto sm:px-7">
                   <span>{t("contact.submit")}</span><Send className="size-4 rtl:-scale-x-100" aria-hidden="true" />
                 </Button>
               </div>

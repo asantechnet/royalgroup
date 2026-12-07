@@ -1,7 +1,7 @@
 export const servicesContent = {
   en: {
     homeEyebrow: "What we do",
-    homeTitle: "Practical support for stronger communities.",
+    homeTitle: "Explore our services.",
     homeDescription:
       "Our work connects essential services with local knowledge so people can shape safer, healthier, and more hopeful futures.",
     viewAll: "Explore all services",
@@ -16,7 +16,7 @@ export const servicesContent = {
   },
   fa: {
     homeEyebrow: "خدمات ما",
-    homeTitle: "حمایت عملی برای جوامع نیرومندتر.",
+    homeTitle: "خدمات ما را ببینید.",
     homeDescription:
       "کار ما خدمات ضروری را با دانش محلی پیوند می‌دهد تا مردم آینده‌ای امن‌تر، سالم‌تر و امیدوارکننده‌تر بسازند.",
     viewAll: "دیدن همه خدمات",
@@ -31,7 +31,7 @@ export const servicesContent = {
   },
   ps: {
     homeEyebrow: "زموږ کار",
-    homeTitle: "د پیاوړو ټولنو لپاره عملي ملاتړ.",
+    homeTitle: "زموږ خدمتونه وګورئ.",
     homeDescription:
       "زموږ کار بنسټیز خدمتونه له ځايي پوهې سره تړي، څو خلک خوندي، روغ او هیله‌بښونکي راتلونکي جوړ کړي.",
     viewAll: "ټول خدمتونه وګورئ",

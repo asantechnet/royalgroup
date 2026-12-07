@@ -28,7 +28,7 @@ export const authMessages = {
     login: {
       eyebrow: "Administrator access",
       title: "Welcome back",
-      description: "Sign in to manage approved RRSWO website content.",
+      description: "Sign in to manage approved Royal Group website content.",
       remember: "Remember Me",
       rememberHelp:
         "This option will be connected when administrator sessions are implemented.",
@@ -100,7 +100,7 @@ export const authMessages = {
     login: {
       eyebrow: "دسترسی مدیر",
       title: "خوش آمدید",
-      description: "برای مدیریت محتوای تأییدشده وب‌سایت RRSWO وارد شوید.",
+      description: "برای مدیریت محتوای تأییدشده وب‌سایت Royal Group وارد شوید.",
       remember: "مرا به خاطر بسپار",
       rememberHelp: "این گزینه پس از پیاده‌سازی نشست مدیر وصل خواهد شد.",
       forgot: "رمز عبور را فراموش کرده‌اید؟",
@@ -173,7 +173,7 @@ export const authMessages = {
       eyebrow: "د مدیر لاسرسی",
       title: "بیا ښه راغلاست",
       description:
-        "د RRSWO د وېب‌پاڼې د تایید شوې منځپانګې د اداره کولو لپاره ننوځئ.",
+        "د Royal Group د وېب‌پاڼې د تایید شوې منځپانګې د اداره کولو لپاره ننوځئ.",
       remember: "ما په یاد وساتئ",
       rememberHelp: "دا اختیار به د مدیر د ناستې له پلي کېدو وروسته ونښلول شي.",
       forgot: "پټنوم مو هېر کړی؟",

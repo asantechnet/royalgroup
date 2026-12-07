@@ -49,7 +49,7 @@ const messages = {
     },
     STATEFUL_ORIGIN_REQUIRED: {
       description:
-        "This sign-in request must come from the configured RRSWO website.",
+        "This sign-in request must come from the configured Royal Group website.",
       title: "Sign-in is unavailable",
       variant: "error",
     },
@@ -104,7 +104,7 @@ const messages = {
     },
     STATEFUL_ORIGIN_REQUIRED: {
       description:
-        "درخواست ورود باید از وب‌سایت پیکربندی‌شدهٔ RRSWO ارسال شود.",
+        "درخواست ورود باید از وب‌سایت پیکربندی‌شدهٔ Royal Group ارسال شود.",
       title: "ورود در دسترس نیست",
       variant: "error",
     },
@@ -158,7 +158,7 @@ const messages = {
     },
     STATEFUL_ORIGIN_REQUIRED: {
       description:
-        "د ننوتلو غوښتنه باید د RRSWO له تنظیم شوې وېب‌پاڼې څخه راشي.",
+        "د ننوتلو غوښتنه باید د Royal Group له تنظیم شوې وېب‌پاڼې څخه راشي.",
       title: "ننوتل شتون نه لري",
       variant: "error",
     },

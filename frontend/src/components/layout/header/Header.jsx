@@ -55,7 +55,7 @@ export default function Header({ locale, slug }) {
       <div className="relative mx-auto flex h-[4.75rem] max-w-7xl items-center justify-between gap-6 px-5 sm:px-8 lg:h-[5.5rem] lg:px-10 xl:px-0">
         <Link
           to={localizedPath(locale)}
-          aria-label="RRSWO home"
+          aria-label="Royal Group home"
           className="shrink-0"
         >
           <RrswoLogo

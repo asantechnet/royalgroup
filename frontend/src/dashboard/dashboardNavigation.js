@@ -22,7 +22,7 @@ export const dashboardNavigation = [
   { key: "about", path: "about", icon: Info, group: "content" },
   { key: "services", path: "services", icon: Wrench, group: "content" },
   { key: "projects", path: "projects", icon: FolderKanban, group: "content" },
-  { key: "activities", path: "activities", icon: Megaphone, group: "content" },
+  { key: "products", path: "products", icon: Megaphone, group: "content" },
   { key: "blog", path: "blog", icon: Newspaper, group: "content" },
   { key: "jobs", path: "jobs", icon: BriefcaseBusiness, group: "content" },
   { key: "media", path: "media", icon: Image, group: "content" },
@@ -36,6 +36,7 @@ export const dashboardNavigation = [
 
 export function getDashboardItem(path = "") {
   if (path.startsWith("projects/")) return dashboardNavigation.find((item) => item.key === "projects");
+  if (path.startsWith("products/")) return dashboardNavigation.find((item) => item.key === "products");
   if (path.startsWith("blog/")) return dashboardNavigation.find((item) => item.key === "blog");
   if (path.startsWith("services/")) return dashboardNavigation.find((item) => item.key === "services");
   for (const item of dashboardNavigation) {
