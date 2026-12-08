@@ -11,7 +11,7 @@ function AboutRow({ id, image, imageAlt, title, paragraph, imageFirst = false, h
     <section id={id} className="scroll-mt-[4.75rem] px-5 py-4 sm:px-8 lg:scroll-mt-[5.5rem] lg:px-12 lg:py-5">
       <div className="mx-auto grid max-w-7xl overflow-hidden rounded-[1.5rem] bg-brand-primary/5 lg:grid-cols-2">
         <div
-          className={`h-80 max-h-80 overflow-hidden sm:h-96 sm:max-h-96 lg:relative lg:h-auto lg:max-h-none lg:self-stretch ${
+          className={`h-64 max-h-64 overflow-hidden sm:h-96 sm:max-h-96 lg:relative lg:h-auto lg:max-h-none lg:self-stretch ${
             imageFirst ? "order-1" : "order-1 lg:order-2"
           }`}
         >

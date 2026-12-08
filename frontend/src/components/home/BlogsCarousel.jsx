@@ -3,7 +3,6 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { A11y, Autoplay, Navigation, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
-import "swiper/css/navigation";
 import "swiper/css/pagination";
 import BlogCard from "../blog/BlogCard";
 import { localeMetadata } from "../../config/site";
@@ -59,7 +58,7 @@ export default function BlogsCarousel({ locale, items, title, compact = false })
             autoplay={prefersReducedMotion ? false : { delay: 3500, disableOnInteraction: false, pauseOnMouseEnter: true }}
             breakpoints={{ 640: { slidesPerView: 2, spaceBetween: 16 }, 1024: { slidesPerView: 3, spaceBetween: compact ? 20 : 24 } }}
             modules={[A11y, Autoplay, Navigation, Pagination]}
-            navigation={{ prevEl: ".home-blogs__previous", nextEl: ".home-blogs__next" }}
+            navigation={{}}
             onBeforeInit={(swiper) => { swiper.params.navigation.prevEl = previousButtonRef.current; swiper.params.navigation.nextEl = nextButtonRef.current; }}
             pagination={{ clickable: true, dynamicBullets: true }}
             rewind

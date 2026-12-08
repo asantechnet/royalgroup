@@ -48,6 +48,11 @@ export default function Hero({ locale }) {
   const content = state.data?.translations?.[locale];
   const complete = content && [content.subtitle, content.title, content.description].every((value) => typeof value === "string" && value.trim());
   const image = state.data?.image;
+  const actions = {
+    en: { primary: "Products", secondary: "Contact" },
+    fa: { primary: "محصولات", secondary: "تماس" },
+    ps: { primary: "محصولات", secondary: "اړیکه" },
+  }[locale] ?? { primary: t("hero.primaryAction"), secondary: t("hero.secondaryAction") };
   return (
     <section
       aria-labelledby={state.status === "ready" && complete ? "hero-title" : undefined}
@@ -57,12 +62,12 @@ export default function Hero({ locale }) {
       {state.status === "loading" ? <HeroLoading label={m.loading} /> : state.status === "error" ? <div role="alert" className="py-24 text-center text-brand-primary"><p>{m.publicError}</p><Button variant="outline" onClick={() => void load()} className="mt-4">{m.retry}</Button></div> : !complete ? <p role="status" className="py-24 text-center text-brand-primary">{m.missingTranslation}</p> : <>
         <div className="mx-auto grid max-w-[1440px] overflow-hidden rounded-[1.5rem] bg-white lg:min-h-[34rem] lg:grid-cols-[3fr_2fr]">
           <div className="flex flex-col justify-center px-7 py-14 sm:px-12 sm:py-20 lg:px-14 xl:px-20">
-            <p className="mb-7 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-brand-primary"><span className="h-2 w-2 shrink-0 rounded-full bg-brand-secondary" />{content.subtitle}</p>
+            <p className="mb-7 flex items-center gap-3 text-xs font-bold text-brand-primary"><span className="h-2 w-2 shrink-0 rounded-full bg-brand-secondary" />{content.subtitle}</p>
             <h1 id="hero-title" className={`max-w-2xl font-heading text-[26px] font-bold leading-[1.08] tracking-tight text-[#15251b] sm:text-[38px] md:text-5xl ${locale === "fa" || locale === "ps" ? "lg:text-[3.5rem] xl:text-[4.25rem]" : "xl:text-6xl"}`}>{content.title}</h1>
             <p className="mt-6 max-w-xl text-base leading-8 text-[#59665d] sm:text-lg">{content.description}</p>
             <div className="mt-9 flex flex-wrap items-center gap-3">
-              <Button as={Link} to={localizedPath(locale, "products")} size="none" className="min-h-12 rounded-full px-6 text-sm">{t("hero.primaryAction")} <span aria-hidden="true" className="ms-4 rtl:rotate-180">↗</span></Button>
-              <Button as={Link} to={localizedPath(locale, "contact-us")} variant="outline" size="none" className="min-h-12 rounded-full border-brand-primary/20 px-6 text-sm">{t("hero.secondaryAction")}</Button>
+              <Button as={Link} to={localizedPath(locale, "products")} size="none" className="min-h-12 rounded-full px-6 text-sm">{actions.primary}</Button>
+              <Button as={Link} to={localizedPath(locale, "contact-us")} variant="outline" size="none" className="min-h-12 rounded-full border-brand-primary/20 px-6 text-sm">{actions.secondary}</Button>
             </div>
           </div>
           <div className="relative min-h-[17rem] overflow-hidden bg-brand-primary sm:min-h-[24rem] lg:min-h-full">

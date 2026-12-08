@@ -114,7 +114,7 @@ export default function Header({ locale, slug }) {
       <aside
         inert={!isMenuOpen}
         aria-label="Mobile navigation"
-        className={`fixed inset-y-0 end-0 z-50 flex h-[100dvh] max-h-[100dvh] w-[min(25rem,90vw)] flex-col bg-[#f8faf6] px-6 shadow-2xl transition-transform duration-300 motion-reduce:transition-none sm:px-8 xl:hidden ${
+        className={`fixed inset-y-0 end-0 z-50 flex h-[100dvh] max-h-[100dvh] w-[min(25rem,70vw)] flex-col bg-[#f8faf6] px-6 shadow-2xl transition-transform duration-300 motion-reduce:transition-none sm:px-8 xl:hidden ${
           isMenuOpen
             ? "translate-x-0"
             : "translate-x-full rtl:-translate-x-full"

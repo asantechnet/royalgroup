@@ -23,7 +23,7 @@ export default function BlogPostPage({ slug, locale, page: routePage }) {
   const { blog, related } = state;
   const content = blog.content[locale];
   return (
-    <><Breadcrumb locale={locale} page={routePage} detailTitle={content.title} detailCategory={content.category || undefined} /><main className="bg-white pb-24 pt-12 sm:pt-16 lg:pb-28 lg:pt-20">
+    <><Breadcrumb locale={locale} page={routePage} detailTitle={content.title} detailCategory={content.category || undefined} /><main className="bg-white pb-12 pt-12 sm:pb-16 sm:pt-16 lg:pb-20 lg:pt-20">
       <article className="mx-auto max-w-7xl px-5 sm:px-8">
         <figure className="relative overflow-hidden rounded-xl">{blog.image && <img alt={content.imageAlt} className="aspect-[16/9] w-full object-cover lg:aspect-[2.35]" src={blog.image} />}
           <figcaption className="relative mx-4 -mt-10 rounded-lg border border-brand-primary/15 bg-white px-5 py-6 text-center sm:-mt-16 sm:mx-auto sm:max-w-5xl sm:px-8">

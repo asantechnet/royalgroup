@@ -3,7 +3,6 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { A11y, Autoplay, Navigation, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
-import "swiper/css/navigation";
 import "swiper/css/pagination";
 import ProductCard, { ProductSkeleton } from "../products/ProductCard";
 import { listProducts } from "../../content/productApi";
@@ -82,7 +81,7 @@ export default function ProductsCarousel({ locale, popular = false }) {
           }}
           autoplay={prefersReducedMotion ? false : { delay: 3000, disableOnInteraction: false, pauseOnMouseEnter: true }}
           modules={[A11y, Autoplay, Navigation, Pagination]}
-          navigation
+          navigation={{}}
           onBeforeInit={(swiper) => {
             swiper.params.navigation.prevEl = previousButtonRef.current;
             swiper.params.navigation.nextEl = nextButtonRef.current;

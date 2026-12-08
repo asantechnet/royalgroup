@@ -35,7 +35,7 @@ export default function JobDetailPage({ slug, locale, page: routePage }) {
   const related = state.related?.map((item) => mapVacancy(item, locale));
 
   return (
-    <><Breadcrumb locale={locale} page={routePage} detailTitle={content.title} /><main className="bg-white px-5 pb-24 pt-12 sm:px-8 sm:pb-28 sm:pt-16 lg:pb-32 lg:pt-20">
+    <><Breadcrumb locale={locale} page={routePage} detailTitle={content.title} /><main className="bg-white px-5 pb-12 pt-12 sm:px-8 sm:pb-16 sm:pt-16 lg:pb-20 lg:pt-20">
       <div className="mx-auto max-w-7xl">
         <Link className="inline-flex items-center gap-2 text-sm font-extrabold text-brand-primary transition hover:text-brand-secondary" to={localizedPath(locale, "jobs")}><ArrowLeft aria-hidden="true" className="size-4 rtl:rotate-180" />{page.backToJobs}</Link>
         <div className="mt-7 grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">

@@ -37,7 +37,7 @@ export default function Footer({ locale }) {
     <footer className="bg-brand-primary/5 px-5 pb-6 pt-10 sm:px-8 sm:pt-12 lg:px-12 lg:pt-14">
       <div className="mx-auto max-w-7xl">
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-20">
-        <div className="flex max-w-xl flex-col items-start gap-4">
+        <div className="flex max-w-xl flex-col items-start gap-6">
           <Link aria-label="Royal Group home" to={localizedPath(locale)}>
             <RrswoLogo className="w-32 xl:w-36" />
           </Link>
@@ -45,7 +45,7 @@ export default function Footer({ locale }) {
             {status === "loading" ? <Skeleton className="inline-block h-6 w-64 max-w-full" /> : status === "error" && !settings ? <span role="status">{locale === "en" ? "Footer information could not be loaded." : locale === "fa" ? "اطلاعات پاورقی بارگذاری نشد." : "د پاورقۍ معلومات پورته نه شول."}</span> : settings?.translations?.[locale]?.description}
           </p>
           {(settings?.phone || settings?.email || settings?.translations?.[locale]?.address) && (
-            <div className="flex flex-col gap-2 text-sm text-ink">
+            <div className="flex flex-col gap-3 text-sm text-ink">
               {settings.phone && (
                 <p>{t("contact.ways.phoneTitle")}: {" "}<a className="text-brand-primary hover:underline" dir="ltr" href={`tel:+${phoneDigits(settings.phone)}`}>{settings.phone}</a></p>
               )}

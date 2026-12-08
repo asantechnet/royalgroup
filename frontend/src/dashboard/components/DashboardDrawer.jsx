@@ -11,7 +11,7 @@ export default function DashboardDrawer({ activePath, locale, onOpenChange, open
         <DialogPrimitive.Overlay className="ui-dashboard-drawer-overlay fixed inset-0 z-40 bg-black/55 backdrop-blur-sm lg:hidden" />
         <DialogPrimitive.Content
           aria-describedby={undefined}
-          className="ui-dashboard-drawer fixed inset-y-0 start-0 z-50 w-[min(21rem,92vw)] outline-none lg:hidden"
+          className="ui-dashboard-drawer fixed inset-y-0 start-0 z-50 w-[min(21rem,70vw)] outline-none lg:hidden"
         >
           <DialogPrimitive.Title className="sr-only">{t("dashboard.navigationLabel")}</DialogPrimitive.Title>
           <DashboardSidebar activePath={activePath} locale={locale} mobile onNavigate={() => onOpenChange(false)} onRequestClose={() => onOpenChange(false)} />
