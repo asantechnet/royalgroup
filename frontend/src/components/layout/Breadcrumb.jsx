@@ -31,7 +31,7 @@ export default function Breadcrumb({ locale, page, detailTitle, detailCategory }
             </li>
           </ol>
         </nav>
-        <h1 id="breadcrumb-title" className="mt-4 break-words font-heading text-2xl font-bold tracking-tight text-ink sm:text-3xl xl:text-4xl">
+        <h1 id="breadcrumb-title" className="mt-4 break-words font-heading text-xl font-bold tracking-tight text-ink sm:text-3xl xl:text-4xl">
           {pageTitle}
         </h1>
       </div>

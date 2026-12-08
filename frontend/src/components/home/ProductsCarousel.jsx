@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { A11y, Autoplay, Navigation, Pagination } from "swiper/modules";
+import { A11y, Autoplay, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/pagination";
@@ -39,8 +39,7 @@ export default function ProductsCarousel({ locale, popular = false }) {
     return () => { active = false; };
   }, [locale, popular, retry]);
   const direction = localeMetadata[locale]?.direction ?? "ltr";
-  const previousButtonRef = useRef(null);
-  const nextButtonRef = useRef(null);
+  const swiperRef = useRef(null);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
   useEffect(() => {
@@ -59,8 +58,8 @@ export default function ProductsCarousel({ locale, popular = false }) {
         <div className="flex items-center justify-between gap-4">
             <h2 id={titleId} className="font-heading text-h3 font-extrabold leading-[1.2] tracking-tight text-brand-primary">{content.title}</h2>
             <div className="flex shrink-0 gap-2">
-              <IconButton aria-label={content.previous} className="home-activities__previous grid size-10 place-items-center rounded-full border border-border bg-white text-brand-primary transition hover:border-brand-secondary hover:bg-brand-primary hover:text-white disabled:cursor-not-allowed disabled:opacity-40 sm:size-11" ref={previousButtonRef} size="none" variant="unstyled"><ArrowLeft aria-hidden="true" className="size-5 rtl:rotate-180" /></IconButton>
-              <IconButton aria-label={content.next} className="home-activities__next grid size-10 place-items-center rounded-full border border-border bg-white text-brand-primary transition hover:border-brand-secondary hover:bg-brand-primary hover:text-white disabled:cursor-not-allowed disabled:opacity-40 sm:size-11" ref={nextButtonRef} size="none" variant="unstyled"><ArrowRight aria-hidden="true" className="size-5 rtl:rotate-180" /></IconButton>
+              <IconButton aria-label={content.previous} className="grid size-10 place-items-center rounded-full border border-border bg-white text-brand-primary transition hover:border-brand-secondary hover:bg-brand-primary hover:text-white disabled:cursor-not-allowed disabled:opacity-40 sm:size-11" onClick={() => swiperRef.current?.slidePrev()} size="none" variant="unstyled"><ArrowLeft aria-hidden="true" className="size-5 rtl:rotate-180" /></IconButton>
+              <IconButton aria-label={content.next} className="grid size-10 place-items-center rounded-full border border-border bg-white text-brand-primary transition hover:border-brand-secondary hover:bg-brand-primary hover:text-white disabled:cursor-not-allowed disabled:opacity-40 sm:size-11" onClick={() => swiperRef.current?.slideNext()} size="none" variant="unstyled"><ArrowRight aria-hidden="true" className="size-5 rtl:rotate-180" /></IconButton>
             </div>
         </div>
 
@@ -80,12 +79,8 @@ export default function ProductsCarousel({ locale, popular = false }) {
             1024: { slidesPerView: 4, spaceBetween: 16 },
           }}
           autoplay={prefersReducedMotion ? false : { delay: 3000, disableOnInteraction: false, pauseOnMouseEnter: true }}
-          modules={[A11y, Autoplay, Navigation, Pagination]}
-          navigation={{}}
-          onBeforeInit={(swiper) => {
-            swiper.params.navigation.prevEl = previousButtonRef.current;
-            swiper.params.navigation.nextEl = nextButtonRef.current;
-          }}
+          modules={[A11y, Autoplay, Pagination]}
+          onSwiper={(swiper) => { swiperRef.current = swiper; }}
           pagination={{ clickable: true, dynamicBullets: true }}
           rewind
           slidesPerView={1.25}
