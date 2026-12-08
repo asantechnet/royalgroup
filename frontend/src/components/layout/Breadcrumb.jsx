@@ -17,7 +17,7 @@ export default function Breadcrumb({ locale, page, detailTitle, detailCategory }
     >
       <div className="mx-auto w-full max-w-7xl text-center">
         <nav aria-label="Breadcrumb">
-          <ol className="flex flex-wrap items-center justify-center gap-2 text-sm font-semibold text-muted">
+          <ol className="flex max-w-full flex-wrap items-center justify-center gap-2 text-sm font-semibold text-muted">
             <li>
               <Link to={homePath} className="inline-flex items-center gap-1.5 transition hover:text-brand-primary">
                 <Home className="size-4" aria-hidden="true" />
@@ -25,13 +25,13 @@ export default function Breadcrumb({ locale, page, detailTitle, detailCategory }
               </Link>
             </li>
             {detailTitle && <li className="inline-flex items-center gap-2"><ChevronRight className="size-4 rtl:rotate-180" aria-hidden="true" /><Link className="transition hover:text-brand-primary" to={pagePath}>{t(`navigation.${page.key}`)}</Link></li>}
-            <li className="inline-flex items-center gap-2" aria-current="page">
+            <li className="inline-flex min-w-0 items-center gap-2" aria-current="page">
               <ChevronRight className="size-4 rtl:rotate-180" aria-hidden="true" />
-              <span className="text-brand-primary">{breadcrumbTitle}</span>
+              <span className="break-words text-brand-primary">{breadcrumbTitle}</span>
             </li>
           </ol>
         </nav>
-        <h1 id="breadcrumb-title" className="mt-4 font-heading text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+        <h1 id="breadcrumb-title" className="mt-4 break-words font-heading text-2xl font-bold tracking-tight text-ink sm:text-3xl xl:text-4xl">
           {pageTitle}
         </h1>
       </div>

@@ -55,7 +55,20 @@ export default function Footer({ locale }) {
               {settings?.translations?.[locale]?.address && <p>{t("contact.ways.addressTitle")}: {settings.translations[locale].address}</p>}
             </div>
           )}
-          <ul aria-busy={status === "loading"} className="flex min-h-8 items-center gap-2 text-white">
+        </div>
+
+        <div className="border-t border-brand-primary/15 pt-6 lg:border-s lg:border-t-0 lg:ps-16 lg:pt-0">
+          <div className="grid grid-cols-2 gap-8">
+            <div className="space-y-4">
+              <h2 className="text-lg font-bold text-brand-primary">{content.exploreTitle}</h2>
+              <FooterLinks items={exploreLinks} locale={locale} />
+            </div>
+            <div className="space-y-4">
+              <h2 className="text-lg font-bold text-brand-primary">{content.quickLinksTitle}</h2>
+              <FooterLinks items={quickLinks} locale={locale} />
+            </div>
+          </div>
+          <ul aria-busy={status === "loading"} className="mt-8 flex min-h-8 items-center gap-2 text-white">
             {status === "loading" && <li><Skeleton className="h-8 w-32" /></li>}
             {socialNetworks.filter(({ key }) => settings?.[key]).map(({ key, label, iconUrl }) => (
               <li
@@ -80,22 +93,11 @@ export default function Footer({ locale }) {
             ))}
           </ul>
         </div>
-
-        <div className="grid grid-cols-2 gap-8 border-t border-brand-primary/15 pt-6 lg:border-s lg:border-t-0 lg:ps-16 lg:pt-0">
-          <div className="space-y-4">
-            <h2 className="text-lg font-bold text-brand-primary">{content.exploreTitle}</h2>
-            <FooterLinks items={exploreLinks} locale={locale} />
-          </div>
-          <div className="space-y-4">
-            <h2 className="text-lg font-bold text-brand-primary">{content.quickLinksTitle}</h2>
-            <FooterLinks items={quickLinks} locale={locale} />
-          </div>
-        </div>
       </div>
 
       <hr className="mt-8 border-brand-primary/15" />
 
-      <div className="flex flex-col items-start justify-between gap-2 pt-5 text-xs text-muted sm:text-sm md:flex-row md:items-center">
+      <div className="flex flex-col items-center justify-between gap-2 pt-5 text-center text-xs text-muted sm:text-sm md:flex-row md:text-start">
         <p>
           © {new Date().getFullYear()} {content.rrswo}. {content.copyright}
         </p>

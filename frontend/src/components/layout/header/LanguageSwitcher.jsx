@@ -9,7 +9,24 @@ import Button from "../../ui/Button";
 export default function LanguageSwitcher({ compact = false, locale, slug, onNavigate, light = false }) {
   const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
+  const [alignEnd, setAlignEnd] = useState(false);
   const menuRef = useRef(null);
+  const triggerRef = useRef(null);
+
+  function updateAlignment() {
+    const trigger = triggerRef.current;
+    if (!trigger) return;
+
+    const rect = trigger.getBoundingClientRect();
+    const menuWidth = 192;
+    const viewportPadding = 16;
+    const isRtl = document.documentElement.dir === "rtl";
+    const startWouldOverflow = isRtl
+      ? rect.right - menuWidth < viewportPadding
+      : rect.left + menuWidth > window.innerWidth - viewportPadding;
+
+    setAlignEnd(startWouldOverflow);
+  }
 
   useEffect(() => {
     function closeOnOutsideClick(event) {
@@ -28,6 +45,13 @@ export default function LanguageSwitcher({ compact = false, locale, slug, onNavi
     };
   }, []);
 
+  useEffect(() => {
+    if (!isOpen) return undefined;
+
+    window.addEventListener("resize", updateAlignment);
+    return () => window.removeEventListener("resize", updateAlignment);
+  }, [isOpen]);
+
   const currentLanguage = {
     code: locale,
     label: t(`languages.${locale}`),
@@ -43,7 +67,11 @@ export default function LanguageSwitcher({ compact = false, locale, slug, onNavi
         aria-label={t("languageMenu")}
         aria-haspopup="menu"
         aria-expanded={isOpen}
-        onClick={() => setIsOpen((open) => !open)}
+        onClick={() => {
+          if (!isOpen) updateAlignment();
+          setIsOpen((open) => !open);
+        }}
+        ref={triggerRef}
         className={`flex min-h-11 items-center gap-2 rounded-md border px-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary ${compact ? "lg:text-sm" : "lg:text-base"} ${triggerColor}`}
         size="none"
         variant="unstyled"
@@ -61,7 +89,7 @@ export default function LanguageSwitcher({ compact = false, locale, slug, onNavi
       <div
         role="menu"
         aria-label={t("languageMenu")}
-        className={`ui-popover absolute start-0 top-[calc(100%+0.65rem)] z-50 w-48 rounded-2xl border border-brand-primary/10 bg-white p-2 shadow-card xl:start-auto xl:end-0 ${
+        className={`ui-popover absolute top-[calc(100%+0.65rem)] z-50 w-48 max-w-[calc(100vw-2rem)] rounded-2xl border border-brand-primary/10 bg-white p-2 shadow-card ${alignEnd ? "start-auto end-0" : "start-0 end-auto"} xl:start-auto xl:end-0 ${
           isOpen ? "ui-popover--open" : "ui-popover--closed"
         }`}
       >

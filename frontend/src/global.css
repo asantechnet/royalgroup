@@ -154,6 +154,8 @@
 html {
   background: var(--surface);
   color: var(--ink);
+  overflow-x: hidden;
+  overflow-x: clip;
   scroll-behavior: smooth;
 }
 
@@ -162,11 +164,23 @@ body {
   margin: 0;
   background: var(--surface);
   color: var(--ink);
+  overflow-x: hidden;
+  overflow-x: clip;
   font-family: var(--font-body-family);
   font-size: var(--text-body-md);
   line-height: 1.65;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Keep decorative/transformed elements from creating a page-wide horizontal scroll.
+   Components that need horizontal scrolling (for example data tables) provide their
+   own scroll container. */
+#root {
+  min-height: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 button:not(:disabled),
@@ -227,7 +241,7 @@ a:focus-visible {
 .home-activities .swiper-pagination-bullet-active {
   width: 1.875rem;
   border-radius: 999px;
-  background: var(--brand-secondary);
+  background: var(--brand-primary);
   opacity: 1;
 }
 
@@ -301,7 +315,7 @@ a:focus-visible {
 .home-blogs .swiper-pagination-bullet-active {
   width: 1.5rem;
   border-radius: 999px;
-  background: var(--brand-secondary);
+  background: var(--brand-primary);
   opacity: 1;
 }
 

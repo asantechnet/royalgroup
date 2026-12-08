@@ -29,8 +29,8 @@ export const messages = {
       "eyebrow": "",
       "title": "",
       "description": "",
-      "primaryAction": "Explore our products",
-      "secondaryAction": "Contact us"
+      "primaryAction": "Products",
+      "secondaryAction": "Contact"
     },
     "aboutSection": {
       "eyebrow": "About us",

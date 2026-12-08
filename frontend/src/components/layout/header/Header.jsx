@@ -13,23 +13,7 @@ export default function Header({ locale, slug }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isHeaderVisible, setIsHeaderVisible] = useState(true);
   const hasSolidHeader = true;
-
-  useEffect(() => {
-    let previousScrollY = window.scrollY;
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      if (currentScrollY <= 16 || currentScrollY < previousScrollY) {
-        setIsHeaderVisible(true);
-      } else if (currentScrollY > previousScrollY && !isMenuOpen) {
-        setIsHeaderVisible(false);
-      }
-      previousScrollY = currentScrollY;
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [isMenuOpen]);
 
   useEffect(() => {
     document.body.style.overflow = isMenuOpen ? "hidden" : "";
@@ -55,7 +39,7 @@ export default function Header({ locale, slug }) {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-40 border-b border-brand-primary/10 bg-white transition-transform duration-300 motion-reduce:transition-none ${isHeaderVisible || isMenuOpen ? "translate-y-0" : "-translate-y-full"}`}
+      className="fixed inset-x-0 top-0 z-40 border-b border-brand-primary/10 bg-white"
     >
       <div className="px-5 sm:px-8 lg:px-12"><div className="relative mx-auto flex h-[4.75rem] max-w-7xl items-center justify-between gap-6 lg:h-[5.5rem]">
         <Link
@@ -122,7 +106,7 @@ export default function Header({ locale, slug }) {
       </div></div>
 
       <div
-        className={`fixed inset-0 z-40 bg-[#14231a]/45 backdrop-blur-sm transition-opacity motion-reduce:transition-none xl:hidden ${
+        className={`fixed inset-0 z-40 bg-black/55 backdrop-blur-sm transition-opacity motion-reduce:transition-none xl:hidden ${
           isMenuOpen ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
         onClick={() => setIsMenuOpen(false)}
@@ -130,7 +114,7 @@ export default function Header({ locale, slug }) {
       <aside
         inert={!isMenuOpen}
         aria-label="Mobile navigation"
-        className={`fixed inset-y-0 end-0 z-50 flex w-[min(25rem,90vw)] flex-col bg-[#f8faf6] px-6 shadow-2xl transition-transform duration-300 motion-reduce:transition-none sm:px-8 xl:hidden ${
+        className={`fixed inset-y-0 end-0 z-50 flex h-[100dvh] max-h-[100dvh] w-[min(25rem,90vw)] flex-col bg-[#f8faf6] px-6 shadow-2xl transition-transform duration-300 motion-reduce:transition-none sm:px-8 xl:hidden ${
           isMenuOpen
             ? "translate-x-0"
             : "translate-x-full rtl:-translate-x-full"
@@ -149,7 +133,7 @@ export default function Header({ locale, slug }) {
           </IconButton>
         </div>
         <nav
-          className="ui-popover-scroll flex flex-col overflow-y-auto py-6"
+          className="ui-popover-scroll min-h-0 flex-1 overflow-y-auto py-6"
           aria-label="Mobile primary navigation"
         >
           {navigationItems.map((item) => item.children ? (

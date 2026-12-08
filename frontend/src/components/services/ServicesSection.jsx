@@ -1,4 +1,6 @@
 import { CircleHelp } from "lucide-react";
+import { useState } from "react";
+import Button from "../ui/Button";
 import { serviceIcons } from "./serviceIcons";
 import { servicesContent } from "../../content/servicesContent";
 import useServices from "../../content/useServices";
@@ -10,6 +12,8 @@ export default function ServicesSection({ locale }) {
   const content = servicesContent[locale] ?? servicesContent.en;
   const { data, loading, error, retry } = useServices(locale);
   const messages = serviceStateMessages[locale] ?? serviceStateMessages.en;
+  const [expanded, setExpanded] = useState(false);
+  const toggleLabels = { en: ["See more", "See less"], fa: ["مشاهده بیشتر", "مشاهده کمتر"], ps: ["نور وګورئ", "لږ وګورئ"] };
 
   return (
     <section aria-labelledby="services-overview-title" className="overflow-hidden bg-white px-5 py-16 sm:px-8 sm:py-24 lg:px-12">
@@ -21,8 +25,8 @@ export default function ServicesSection({ locale }) {
           </h2></div>
         </div>
 
-        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
-          {loading ? <ServiceSkeletons label={messages.loading} /> : error || !data.length ? <ServiceState error={error} retry={retry} messages={messages} /> : displayedServices(data, true).map((service, index) => {
+        <div id="home-services-list" className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
+          {loading ? <ServiceSkeletons label={messages.loading} /> : error || !data.length ? <ServiceState error={error} retry={retry} messages={messages} /> : displayedServices(data, !expanded).map((service, index) => {
             const Icon = serviceIcons[service.icon] || CircleHelp;
 
             return (
@@ -39,6 +43,7 @@ export default function ServicesSection({ locale }) {
             );
           })}
         </div>
+        {!loading && !error && data.length > 6 && <div className="mt-8 flex justify-center"><Button variant="outline" size="lg" aria-expanded={expanded} aria-controls="home-services-list" onClick={() => setExpanded((value) => !value)}>{(toggleLabels[locale] ?? toggleLabels.en)[expanded ? 1 : 0]}</Button></div>}
       </div>
     </section>
   );

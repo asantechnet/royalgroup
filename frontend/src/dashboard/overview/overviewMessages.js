@@ -1,12 +1,12 @@
 export const overviewMessages = {
   en: {
-    unavailable: "Not available", draftModules: "Media posts, jobs and projects", jobsLocale: "Available in the selected language",
-    publishingDescription: "Media posts published over the last six months.",
-    chartSummary: "{count} media posts published in these six months. Product publishing history is not available.",
+    unavailable: "Not available", draftModules: "Media posts, products, jobs and projects", jobsLocale: "Available in the selected language",
+    publishingDescription: "Media publication dates and creation dates of currently published products over the last six months.",
+    chartSummary: "{count} media posts published and {products} currently published products created in these six months.",
     attentionDescription: "Items needing your review.",
     draftContent: "Draft to review", jobDeadline: "Closing within seven days", missingTranslation: "Optional translation missing",
-    languages: { fa: "Dari", ps: "Pashto" }, types: { blog: "Media post", job: "Job", project: "Project", service: "Service" },
-    noAttention: "No items need attention.", recentDescription: "Recently updated media posts, jobs, projects and services.", noRecent: "No content yet.",
+    languages: { fa: "Dari", ps: "Pashto" }, types: { blog: "Media post", product: "Product", job: "Job", project: "Project", service: "Service" },
+    noAttention: "No items need attention.", recentDescription: "Recently updated media posts, products, jobs, projects and services.", noRecent: "No content yet.",
     errorDescription: "The overview could not be loaded. Please try again.", retry: "Try again",
   },
   fa: {
@@ -31,5 +31,13 @@ export const overviewMessages = {
   },
 };
 
-overviewMessages.fa.chartSummary = "در این شش ماه {count} نوشتهٔ رسانه منتشر شده است. تاریخچهٔ نشر محصولات در دسترس نیست.";
-overviewMessages.ps.chartSummary = "په دغو شپږو میاشتو کې {count} د رسنۍ لیکنې خپرې شوې. د محصولاتو د خپرېدو تاریخ نشته.";
+overviewMessages.fa.draftModules = "نوشته‌های رسانه، محصولات، فرصت‌های کاری و پروژه‌ها";
+overviewMessages.ps.draftModules = "د رسنۍ لیکنې، محصولات، دندې او پروژې";
+overviewMessages.fa.publishingDescription = "تاریخ نشر نوشته‌های رسانه و تاریخ ایجاد محصولات منتشرشده در شش ماه اخیر.";
+overviewMessages.ps.publishingDescription = "د رسنیو د خپرېدو نېټې او د اوس خپرو محصولاتو د جوړېدو نېټې په تېرو شپږو میاشتو کې.";
+overviewMessages.fa.chartSummary = "در این شش ماه {count} نوشته منتشر و {products} محصول منتشرشده ایجاد شده است.";
+overviewMessages.ps.chartSummary = "په دغو شپږو میاشتو کې {count} لیکنې خپرې شوې او {products} اوس خپاره محصولات جوړ شوي دي.";
+overviewMessages.fa.types.product = "محصول";
+overviewMessages.ps.types.product = "محصول";
+overviewMessages.fa.recentDescription = "نوشته‌ها، محصولات، فرصت‌های کاری، پروژه‌ها و خدماتی که اخیراً به‌روز شده‌اند.";
+overviewMessages.ps.recentDescription = "په دې وروستیو کې تازه شوې لیکنې، محصولات، دندې، پروژې او خدمتونه.";

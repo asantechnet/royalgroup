@@ -25,11 +25,11 @@ export const dashboardNavigation = [
   { key: "products", path: "products", icon: Megaphone, group: "content" },
   { key: "blog", path: "blog", icon: Newspaper, group: "content" },
   { key: "jobs", path: "jobs", icon: BriefcaseBusiness, group: "content" },
-  { key: "media", path: "media", icon: Image, group: "content" },
   { key: "testimonial", path: "testimonial", icon: MessageCircleHeart, group: "content" },
   { key: "banner", path: "banner", icon: PanelTop, group: "setup" },
   { key: "branding", path: "branding", icon: Palette, group: "setup" },
   { key: "footer", path: "footer", icon: FileText, group: "setup" },
+  { key: "media", path: "media", icon: Image, group: "setup" },
   { key: "emailConfiguration", path: "email-configuration", icon: Mail, group: "setup" },
   { key: "profile", path: "profile", icon: UserRound, group: "account" },
 ];

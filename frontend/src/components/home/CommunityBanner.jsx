@@ -16,7 +16,7 @@ export default function CommunityBanner({ locale, banner = homeBannerContent }) 
       <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
         <div className="flex items-center px-3 py-3 sm:px-6 sm:py-5 lg:px-10">
           <div className="max-w-xl">
-            <h2 id={`banner-${banner.id}-title`} className="font-heading text-h3 font-extrabold leading-[1.25] tracking-tight text-brand-primary">
+            <h2 id={`banner-${banner.id}-title`} className="font-heading text-2xl font-extrabold leading-[1.25] tracking-tight text-brand-primary sm:text-[1.75rem] lg:text-[2.125rem] xl:text-4xl">
               {content.title}
             </h2>
             <p className="mt-4 text-base leading-8 text-muted sm:text-lg">
@@ -29,7 +29,7 @@ export default function CommunityBanner({ locale, banner = homeBannerContent }) 
           {data?.image && <img
             src={data.image}
             alt={content.title}
-            className="h-full w-full object-cover"
+            className="h-full w-full object-contain"
             loading="lazy"
           />}
         </div>

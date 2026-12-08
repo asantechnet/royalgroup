@@ -1,4 +1,4 @@
-import { Quote } from "lucide-react";
+import { Quote, UserRound } from "lucide-react";
 import Skeleton from "../ui/Skeleton";
 import useSectionSettings from "../../content/useSectionSettings";
 import { testimonialContent } from "../../content/testimonialContent";
@@ -22,7 +22,7 @@ export default function Testimonial({ locale }) {
           <Quote aria-hidden="true" className="size-9 fill-brand-primary/10 text-brand-primary" strokeWidth={1.5} />
           <blockquote className="mt-6 text-start font-heading text-lg font-semibold leading-relaxed text-ink sm:text-xl sm:leading-relaxed">“{content.quote}”</blockquote>
           <figcaption className="mt-8 flex items-center gap-4 border-t border-brand-primary/10 pt-6">
-            <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-full bg-brand-primary/10 font-heading text-lg font-bold text-brand-primary">{content.name?.trim().charAt(0)}</span>
+            <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-full bg-brand-primary/10 text-brand-primary"><UserRound className="size-5" /></span>
             <div><cite className="block text-base font-bold not-italic text-ink">{content.name}</cite><p className="mt-1 text-sm text-muted">{content.role}</p></div>
           </figcaption>
         </figure>

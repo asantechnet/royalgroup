@@ -122,7 +122,7 @@ export function DashboardOverviewLoading() {
       <div className="dashboard-kpi-scroll flex gap-4 overflow-x-auto pb-1">
         {Array.from({ length: 4 }, (_, index) => (
           <article
-            className="min-h-28 w-[80%] shrink-0 rounded-md border border-border bg-white p-4 sm:w-[calc((100%-0.75rem)/2)] sm:p-5 lg:w-72 xl:w-auto xl:flex-1"
+            className="relative min-h-28 w-[80%] shrink-0 rounded-md border border-border bg-white p-4 sm:w-[calc((100%-0.75rem)/2)] sm:p-5 lg:w-72 xl:w-auto xl:flex-1"
             key={index}
           >
             <div className="flex items-start justify-between gap-4">
@@ -219,7 +219,7 @@ function SummaryCards({ summaries, locale }) {
         const Icon = summaryIcons[summary.id];
         return (
           <article
-            className="min-h-28 w-[80%] shrink-0 rounded-md border border-border bg-white p-4 sm:w-[calc((100%-0.75rem)/2)] sm:p-5 lg:w-72 xl:w-auto xl:flex-1"
+            className="relative min-h-28 w-[80%] shrink-0 rounded-md border border-border bg-white p-4 sm:w-[calc((100%-0.75rem)/2)] sm:p-5 lg:w-72 xl:w-auto xl:flex-1"
             key={summary.id}
           >
             <div className="flex items-start justify-between gap-4">
@@ -233,6 +233,7 @@ function SummaryCards({ summaries, locale }) {
             <p className="mt-4 font-heading text-[2.5rem] font-extrabold leading-none tracking-tight text-brand-primary">
               {summary.value ?? overviewMessages[locale].unavailable}
             </p>
+            {summary.id === "publishedActivities" && <Link aria-label={t("dashboard.overviewPage.publishedActivities")} className="absolute inset-0 rounded-md focus-visible:outline-2 focus-visible:outline-brand-primary" to={dashboardPath(locale, "products")} />}
           </article>
         );
       })}
@@ -240,7 +241,7 @@ function SummaryCards({ summaries, locale }) {
   );
 }
 
-function PublishingLegend({ direction, locale }) {
+function PublishingLegend({ direction }) {
   const { t } = useTranslation();
 
   return (
@@ -260,13 +261,13 @@ function PublishingLegend({ direction, locale }) {
           aria-hidden="true"
           className="size-2.5 rounded-sm bg-brand-secondary"
         />
-        {t("dashboard.overviewPage.activities")} · {overviewMessages[locale].unavailable}
+        {t("dashboard.overviewPage.activities")}
       </li>
     </ul>
   );
 }
 
-function PublishingChart({ data, daily, today, direction, locale }) {
+function PublishingChart({ data, daily, productDaily, today, direction, locale }) {
   const { t } = useTranslation();
   const m = overviewMessages[locale];
   const reducedMotion = useReducedMotion();
@@ -293,15 +294,16 @@ function PublishingChart({ data, daily, today, direction, locale }) {
         id: `${jy}-${jm}`,
         label: `${calendarForLocale(locale).months[jm - 1]} ${new Intl.NumberFormat(`${locale}-AF`, { useGrouping: false }).format(jy)}`,
         blogPosts: daily.filter((item) => item.date >= start && item.date < end).reduce((sum, item) => sum + Number(item.total), 0),
-        activities: null,
+        products: productDaily.filter((item) => item.date >= start && item.date < end).reduce((sum, item) => sum + Number(item.total), 0),
       };
     });
   }
   const totals = chartData.reduce(
     (accumulator, item) => ({
       blogPosts: accumulator.blogPosts + item.blogPosts,
+      products: accumulator.products + item.products,
     }),
-    { blogPosts: 0 },
+    { blogPosts: 0, products: 0 },
   );
 
   return (
@@ -362,7 +364,7 @@ function PublishingChart({ data, daily, today, direction, locale }) {
                 <Bar
                   animationBegin={reducedMotion ? 0 : 100}
                   animationDuration={reducedMotion ? 0 : 480}
-                  dataKey="activities"
+                  dataKey="products"
                   fill="var(--brand-secondary)"
                   name={t("dashboard.overviewPage.activities")}
                   radius={[3, 3, 0, 0]}
@@ -370,9 +372,9 @@ function PublishingChart({ data, daily, today, direction, locale }) {
               </BarChart>
             </ResponsiveContainer>
           </div>
-          <PublishingLegend direction={direction} locale={locale} />
+          <PublishingLegend direction={direction} />
           <p className="sr-only">
-            {m.chartSummary.replace("{count}", totals.blogPosts)}
+            {m.chartSummary.replace("{count}", totals.blogPosts).replace("{products}", totals.products)}
           </p>
           <details className="mt-4 border-t border-border pt-3">
             <summary className="cursor-pointer text-sm font-bold text-brand-primary outline-none focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-brand-secondary focus-visible:ring-offset-2">
@@ -403,7 +405,7 @@ function PublishingChart({ data, daily, today, direction, locale }) {
                         {item.label}
                       </th>
                       <td className="px-2 py-2 text-end">{item.blogPosts}</td>
-                      <td className="px-2 py-2 text-end">{m.unavailable}</td>
+                      <td className="px-2 py-2 text-end">{item.products}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -576,6 +578,7 @@ export default function DashboardOverviewPage({ locale }) {
         <PublishingChart
           data={data.publishing}
           daily={data.publishingDaily}
+          productDaily={data.productDaily}
           today={data.today}
           direction={locale === "en" ? "ltr" : "rtl"}
           locale={locale}

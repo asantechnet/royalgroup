@@ -11,14 +11,14 @@ function AboutRow({ id, image, imageAlt, title, paragraph, imageFirst = false, h
     <section id={id} className="scroll-mt-[4.75rem] px-5 py-4 sm:px-8 lg:scroll-mt-[5.5rem] lg:px-12 lg:py-5">
       <div className="mx-auto grid max-w-7xl overflow-hidden rounded-[1.5rem] bg-brand-primary/5 lg:grid-cols-2">
         <div
-          className={`min-h-64 overflow-hidden sm:min-h-80 lg:min-h-[25rem] ${
+          className={`h-80 max-h-80 overflow-hidden sm:h-96 sm:max-h-96 lg:relative lg:h-auto lg:max-h-none lg:self-stretch ${
             imageFirst ? "order-1" : "order-1 lg:order-2"
           }`}
         >
-          {loading ? <Skeleton className="h-64 w-full rounded-none sm:h-80 lg:h-full" /> : image && <img
+          {loading ? <Skeleton className="h-full w-full rounded-none lg:absolute lg:inset-0" /> : image && <img
             src={image}
             alt={imageAlt}
-            className="h-64 w-full object-cover sm:h-80 lg:h-full"
+            className="h-full max-h-full w-full object-cover lg:absolute lg:inset-0"
           />}
         </div>
         <div
@@ -57,7 +57,7 @@ export default function AboutPage({ locale }) {
   const errorNotice = locale === "fa" ? "بارگذاری محتوای ذخیره‌شده ممکن نشد." : locale === "ps" ? "خوندي منځپانګه پورته نه شوه." : "Saved content could not be loaded.";
 
   return (
-    <main className="bg-white pb-20 pt-4 sm:pb-24 lg:pb-28 lg:pt-10 xl:pb-16">
+    <main className="bg-white pb-4 pt-4 lg:pb-10 lg:pt-10">
       {status === "error" && <p role="alert" className="mx-auto max-w-7xl px-5 text-sm text-muted">{errorNotice}</p>}
       {status === "ready" && !saved && <p role="status" className="mx-auto max-w-7xl px-5 text-sm text-muted">{notice}</p>}
       {status === "loading" ? <div role="status" aria-busy="true"><span className="sr-only">Loading</span><AboutRow id="our-mission" loading /><AboutRow id="our-vision" loading imageFirst /></div> : saved && <>

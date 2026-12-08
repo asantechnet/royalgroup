@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\BlogPost;
+use App\Models\Product;
 use App\Models\Project;
 use App\Models\Service;
 use App\Models\User;
@@ -23,7 +24,7 @@ class DashboardOverviewTest extends TestCase
         $response->assertJsonPath('data.summaries.0.value', 0)->assertJsonPath('data.summaries.1.value', 0)
             ->assertJsonPath('data.summaries.2.value', 0)->assertJsonPath('data.summaries.3.value', 0)
             ->assertJsonCount(6, 'data.publishing')->assertJsonCount(0, 'data.attention')->assertJsonCount(0, 'data.recentContent');
-        $response->assertJsonPath('data.publishing.0.activities', null);
+        $response->assertJsonPath('data.publishing.0.products', 0)->assertJsonCount(0, 'data.productDaily');
     }
 
     public function test_counts_public_eligibility_dates_translations_and_records(): void
@@ -88,5 +89,24 @@ class DashboardOverviewTest extends TestCase
             ->assertJsonPath('data.publishingDaily.0.date', '2026-03-19')
             ->assertJsonPath('data.publishingDaily.1.date', '2026-03-20')
             ->assertJsonPath('data.publishingDaily.2.date', '2026-03-21');
+    }
+
+    public function test_overview_includes_products_by_creation_date_and_in_editor_lists(): void
+    {
+        $this->travelTo(now()->parse('2026-03-21 12:00:00', 'Asia/Kabul'));
+        $this->actingAs(User::factory()->create());
+        $published = Product::create(['slug' => 'published-product', 'status' => 'published']);
+        $published->translations()->create(['locale' => 'en', 'title' => 'Product', 'body' => ['type' => 'doc']]);
+        $draft = Product::create(['slug' => 'draft-product', 'status' => 'draft']);
+        $draft->translations()->create(['locale' => 'en', 'title' => 'Draft product']);
+
+        $response = $this->getJson('/api/dashboard/overview?locale=en')->assertOk()
+            ->assertJsonPath('data.summaries.1.value', 1)
+            ->assertJsonPath('data.summaries.3.value', 1)
+            ->assertJsonPath('data.publishing.5.products', 1)
+            ->assertJsonPath('data.productDaily.0.date', '2026-03-21')
+            ->assertJsonPath('data.productDaily.0.total', 1);
+        $this->assertTrue(collect($response->json('data.attention'))->contains(fn ($item) => $item['id'] === 'product-'.$draft->id && $item['path'] === 'products/'.$draft->id.'/edit'));
+        $this->assertTrue(collect($response->json('data.recentContent'))->contains(fn ($item) => $item['id'] === 'product-'.$published->id));
     }
 }

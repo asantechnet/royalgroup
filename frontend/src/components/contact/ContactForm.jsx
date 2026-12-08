@@ -14,7 +14,7 @@ import { phoneDigits, useFooterSettings } from "../../content/footerSettingsCont
 export default function ContactForm() {
   const { t, i18n } = useTranslation();
   const { settings, status, refresh } = useFooterSettings();
-  const whatsappNumber = phoneDigits(settings?.phone);
+  const whatsappNumber = phoneDigits(settings?.whatsapp_phone);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [categories, setCategories] = useState({ status: "loading", items: [] });
   const [categoryAttempt, setCategoryAttempt] = useState(0);
@@ -70,14 +70,14 @@ export default function ContactForm() {
     <section className="bg-white px-5 py-12 sm:px-8 sm:py-16 lg:px-12 lg:py-20">
       <div className="mx-auto max-w-7xl rounded-[1.5rem] bg-brand-primary/5 p-5 sm:p-10 lg:p-14">
           <div className="mx-auto max-w-4xl rounded-2xl bg-white p-6 sm:p-10 lg:p-12">
-            <div className="mb-8 border-b border-brand-primary/10 pb-6"><h2 className="font-heading text-2xl font-bold leading-tight text-brand-primary sm:text-3xl lg:text-4xl">{t("contact.imageCalloutTitle")}</h2><p className="mt-3 text-base leading-7 text-muted">{t("contact.imageCalloutText")}</p></div>
+            <div className="mb-8 border-b border-brand-primary/10 pb-6"><h2 className="font-heading text-xl font-bold leading-tight text-brand-primary sm:text-2xl lg:text-3xl">{t("contact.imageCalloutTitle")}</h2><p className="mt-3 text-base leading-7 text-muted">{t("contact.imageCalloutText")}</p></div>
             <form className="space-y-5" noValidate onSubmit={handleSubmit(onSubmit)}>
               <div className="grid gap-5 sm:grid-cols-2">
                 <Field label={t("contact.fullName")} required error={errors.fullName?.message}>
                   <Input autoComplete="name" error={Boolean(errors.fullName)} placeholder={t("contact.fullNamePlaceholder")} {...register("fullName", { required: t("contact.nameError") })} />
                 </Field>
                 <Field label={t("contact.phone")} required error={errors.phone?.message}>
-                  <Input type="tel" autoComplete="tel" dir="ltr" error={Boolean(errors.phone)} placeholder="+93 79 433 0304" {...register("phone", { required: t("contact.phoneError"), minLength: { value: 9, message: t("contact.phoneInvalid") } })} />
+                  <Input type="tel" autoComplete="tel" dir="ltr" error={Boolean(errors.phone)} {...register("phone", { required: t("contact.phoneError"), minLength: { value: 9, message: t("contact.phoneInvalid") } })} />
                 </Field>
                 <Field label={t("contact.email")} required error={errors.email?.message}>
                   <Input type="email" autoComplete="email" dir="ltr" error={Boolean(errors.email)} placeholder="name@example.com" {...register("email", { required: t("contact.emailError"), pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: t("contact.emailInvalid") } })} />

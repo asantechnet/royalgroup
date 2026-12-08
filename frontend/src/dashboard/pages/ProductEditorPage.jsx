@@ -95,9 +95,9 @@ export function ProductEditorSkeleton({ m, dir, isNew = false }) {
             title={m.title}
             className="lg:col-span-8 xl:col-span-9"
           >
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid items-end gap-4 sm:grid-cols-2">
               {skeletonField()}
-              <Skeleton className="h-10 w-44" />
+              <div className="md:mb-2"><Skeleton className="h-10 w-44" /></div>
             </div>
           </EditorSection>
           <EditorSection className="lg:col-span-4 xl:col-span-3 lg:self-start">

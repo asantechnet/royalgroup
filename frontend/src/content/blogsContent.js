@@ -1,7 +1,6 @@
 export const blogPageContent = {
   en: {
-    eyebrow: "News and perspectives",
-    title: "Media and News",
+    title: "Latest news",
     description: "",
     featured: "Featured story",
     latest: "Latest stories",
@@ -20,8 +19,7 @@ export const blogPageContent = {
     copied: "Link copied",
   },
   fa: {
-    eyebrow: "خبرها و دیدگاه‌ها",
-    title: "رسانه و خبرها",
+    title: "تازه‌ترین خبرها",
     description: "",
     featured: "داستان برگزیده",
     latest: "تازه‌ترین داستان‌ها",
@@ -40,8 +38,7 @@ export const blogPageContent = {
     copied: "پیوند کاپی شد",
   },
   ps: {
-    eyebrow: "خبرونه او لیدلوري",
-    title: "رسنۍ او خبرونه",
+    title: "وروستي خبرونه",
     description: "",
     featured: "غوره شوې کیسه",
     latest: "وروستۍ کیسې",
