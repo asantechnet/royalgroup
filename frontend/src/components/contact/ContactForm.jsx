@@ -74,13 +74,13 @@ export default function ContactForm() {
             <form className="space-y-5" noValidate onSubmit={handleSubmit(onSubmit)}>
               <div className="grid gap-5 sm:grid-cols-2">
                 <Field label={t("contact.fullName")} required error={errors.fullName?.message}>
-                  <Input autoComplete="name" error={Boolean(errors.fullName)} placeholder={t("contact.fullNamePlaceholder")} {...register("fullName", { required: t("contact.nameError") })} />
+                  <Input autoComplete="name" error={Boolean(errors.fullName)} {...register("fullName", { required: t("contact.nameError") })} />
                 </Field>
                 <Field label={t("contact.phone")} required error={errors.phone?.message}>
                   <Input type="tel" autoComplete="tel" dir="ltr" error={Boolean(errors.phone)} {...register("phone", { required: t("contact.phoneError"), minLength: { value: 9, message: t("contact.phoneInvalid") } })} />
                 </Field>
                 <Field label={t("contact.email")} required error={errors.email?.message}>
-                  <Input type="email" autoComplete="email" dir="ltr" error={Boolean(errors.email)} placeholder="name@example.com" {...register("email", { required: t("contact.emailError"), pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: t("contact.emailInvalid") } })} />
+                  <Input type="email" autoComplete="email" dir="ltr" error={Boolean(errors.email)} {...register("email", { required: t("contact.emailError"), pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: t("contact.emailInvalid") } })} />
                 </Field>
                 <Controller
                   name="subject"
@@ -95,7 +95,6 @@ export default function ContactForm() {
                         onValueChange={field.onChange}
                         value={field.value}
                         disabled={categories.status !== "ready" || categories.items.length === 0}
-                        placeholder={categories.status === "loading" ? categoryMessages?.loading : categoryMessages?.choose}
                         options={categories.items.map((category) => ({ value: String(category.id), label: category.name }))}
                       />
                     </Field>
@@ -105,7 +104,7 @@ export default function ContactForm() {
                 />
               </div>
               <Field label={<>{t("contact.message")}<span className="ms-1 font-normal text-muted">({t("contact.optional")})</span></>} error={errors.message?.message}>
-                <Textarea rows="5" error={Boolean(errors.message)} placeholder={t("contact.messagePlaceholder")} {...register("message")} />
+                <Textarea rows="5" error={Boolean(errors.message)} {...register("message")} />
               </Field>
               <div className="pt-1">
                 <Button disabled={status !== "ready" || !settings?.is_configured || !whatsappNumber} type="submit" variant="primary" size="lg" className="w-full sm:w-auto">
