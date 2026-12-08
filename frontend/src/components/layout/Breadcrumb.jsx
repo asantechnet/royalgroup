@@ -17,7 +17,7 @@ export default function Breadcrumb({ locale, page, detailTitle, detailCategory }
     >
       <div className="mx-auto w-full max-w-7xl text-center">
         <nav aria-label="Breadcrumb">
-          <ol className="flex max-w-full flex-wrap items-center justify-center gap-2 text-sm font-semibold text-muted">
+          <ol className="flex max-w-full flex-wrap items-start justify-center gap-2 text-sm font-semibold text-muted">
             <li>
               <Link to={homePath} className="inline-flex items-center gap-1.5 transition hover:text-brand-primary">
                 <Home className="size-4" aria-hidden="true" />
