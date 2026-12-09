@@ -11,6 +11,7 @@ export const localeMetadata = {
 export const navigationItems = [
   { key: "home", slug: "" },
   { key: "about", slug: "about-us", children: [{ key: "ourMission", slug: "about-us", hash: "#our-mission" }, { key: "ourVision", slug: "about-us", hash: "#our-vision" }] },
+  { key: "services", slug: "services" },
   { key: "products", slug: "products" },
   { key: "projects", slug: "projects", children: [{ key: "ongoingProjects", slug: "projects/ongoing" }, { key: "completedProjects", slug: "projects/completed" }] },
   { key: "blog", slug: "blog" },

@@ -25,6 +25,7 @@ import NotFoundPage from "./pages/NotFoundPage";
 import ContactPage from "./pages/ContactPage";
 import JobDetailPage from "./pages/JobDetailPage";
 import JobsPage from "./pages/JobsPage";
+import ServicesPage from "./pages/ServicesPage";
 
 import DashboardLayout from "./dashboard/layouts/DashboardLayout";
 import DashboardOverviewPage from "./dashboard/pages/DashboardOverviewPage";
@@ -159,7 +160,7 @@ function LocalizedSite() {
           <AboutSection locale={locale} />
           <ProductsCarousel locale={locale} popular />
           <CommunityBanner locale={locale} />
-          <ServicesSection key={`services:${locale}`} locale={locale} />
+          <ServicesSection key={`services:${locale}`} locale={locale} home />
           <Testimonial locale={locale} />
           <BlogsCarousel key={`blogs:${locale}`} locale={locale} />
         </main>
@@ -177,6 +178,8 @@ function LocalizedSite() {
             <JobDetailPage key={`${locale}:${jobSlug}`} slug={jobSlug} locale={locale} page={page} />
           ) : page.key === "about" ? (
             <AboutPage locale={locale} />
+          ) : page.key === "services" ? (
+            <ServicesPage key={locale} locale={locale} />
           ) : page.key === "ongoingProjects" || page.key === "completedProjects" ? (
             <ProjectsPage key={`${locale}:${page.key}`} locale={locale} status={page.key === "ongoingProjects" ? "ongoing" : "completed"} />
           ) : page.key === "products" ? (
